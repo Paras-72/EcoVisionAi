@@ -81,14 +81,9 @@ export default function Home() {
         </div>
         <p>
           Created by{' '}
-          <a
-            href="https://firebase.google.com/studio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary hover:underline"
-          >
-            Firebase Studio
-          </a>
+          <span className="font-medium text-primary">
+            Paras Shendre
+          </span>
           .
         </p>
       </footer>
