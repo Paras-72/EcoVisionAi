@@ -62,7 +62,7 @@ export default function Home() {
         
         <section className="w-full my-16 md:my-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
              <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl order-last md:order-first">
-                 <Image src="https://placehold.co/600x400.png" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning" />
+                 <Image src="/phone-scanning-bottle.jpg" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning" />
             </div>
             <div className="space-y-4 text-center md:text-left">
                 <h3 className="text-3xl font-bold tracking-tighter">Instant Analysis on the Go</h3>
