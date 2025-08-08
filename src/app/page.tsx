@@ -56,13 +56,13 @@ export default function Home() {
                 <p className="text-muted-foreground text-lg">Our platform helps you easily identify recyclable materials, provides tips for proper disposal, and contributes to a more sustainable environment.</p>
             </div>
             <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl">
-                 <Image src="https://placehold.co/600x400.png" alt="Recycling bins" layout="fill" objectFit="cover" data-ai-hint="recycling bins" />
+                 <Image src="https://placehold.co/600x400.png" alt="Colorful recycling bins" layout="fill" objectFit="cover" data-ai-hint="recycling bins" />
             </div>
         </section>
         
         <section className="w-full my-16 md:my-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
              <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl order-last md:order-first">
-                 <Image src="https://placehold.co/600x400.png" alt="Person using phone to scan item" layout="fill" objectFit="cover" data-ai-hint="scanning item" />
+                 <Image src="https://placehold.co/600x400.png" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning" />
             </div>
             <div className="space-y-4 text-center md:text-left">
                 <h3 className="text-3xl font-bold tracking-tighter">Instant Analysis on the Go</h3>
