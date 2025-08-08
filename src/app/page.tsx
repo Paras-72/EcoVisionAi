@@ -56,7 +56,7 @@ export default function Home() {
                 <p className="text-muted-foreground text-lg">Our platform helps you easily identify recyclable materials, provides tips for proper disposal, and contributes to a more sustainable environment.</p>
             </div>
             <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl">
-                 <Image src="https://placehold.co/600x400.png" alt="Colorful recycling bins" layout="fill" objectFit="cover" data-ai-hint="recycling bins" />
+                 <Image src="/recycling-event.jpg" alt="People participating in a recycling event" layout="fill" objectFit="cover" data-ai-hint="recycling event" />
             </div>
         </section>
         
