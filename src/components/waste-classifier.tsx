@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { getWasteIcon } from '@/components/icons';
 import type { ClassifyWasteOutput } from '@/ai/flows/classify-waste';
@@ -14,12 +13,14 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { EcoTips } from './eco-tips';
 
+type Mode = 'upload' | 'camera';
+
 export function WasteClassifier() {
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [prediction, setPrediction] = useState<ClassifyWasteOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [showCamera, setShowCamera] = useState(false);
+  const [mode, setMode] = useState<Mode>('upload');
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,17 +37,45 @@ export function WasteClassifier() {
     }
   }, []);
 
-  useEffect(() => {
-    return () => cleanupCamera();
+  const resetState = useCallback(() => {
+    setImagePreview(null);
+    setPrediction(null);
+    if(fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+    cleanupCamera();
   }, [cleanupCamera]);
+
+  useEffect(() => {
+    if (mode === 'camera') {
+      startCamera();
+    } else {
+      cleanupCamera();
+    }
+    return () => cleanupCamera();
+  }, [mode, cleanupCamera]);
+  
+  const startCamera = async () => {
+    try {
+      resetState();
+      streamRef.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      if (videoRef.current) {
+        videoRef.current.srcObject = streamRef.current;
+      }
+    } catch (err) {
+      console.error("Error accessing camera:", err);
+      toast({ title: "Camera Error", description: "Could not access the camera. Please check permissions.", variant: "destructive" });
+      setMode('upload');
+    }
+  };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
+        resetState();
         setImagePreview(reader.result as string);
-        setPrediction(null);
       };
       reader.readAsDataURL(file);
     }
@@ -69,22 +98,6 @@ export function WasteClassifier() {
     }
   };
 
-  const startCamera = async () => {
-    try {
-      cleanupCamera();
-      streamRef.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      if (videoRef.current) {
-        videoRef.current.srcObject = streamRef.current;
-        setShowCamera(true);
-        setImagePreview(null);
-        setPrediction(null);
-      }
-    } catch (err) {
-      console.error("Error accessing camera:", err);
-      toast({ title: "Camera Error", description: "Could not access the camera. Please check permissions.", variant: "destructive" });
-    }
-  };
-
   const captureImage = () => {
     if (videoRef.current && canvasRef.current) {
       const video = videoRef.current;
@@ -95,18 +108,14 @@ export function WasteClassifier() {
       context?.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
       const dataUrl = canvas.toDataURL('image/jpeg');
       setImagePreview(dataUrl);
-      setShowCamera(false);
       cleanupCamera();
     }
   };
 
   const clearImage = () => {
-    setImagePreview(null);
-    setPrediction(null);
-    setShowCamera(false);
-    cleanupCamera();
-    if(fileInputRef.current) {
-      fileInputRef.current.value = "";
+    resetState();
+    if(mode === 'camera') {
+      startCamera();
     }
   };
 
@@ -152,62 +161,65 @@ export function WasteClassifier() {
   return (
     <Card className="w-full max-w-4xl bg-card/50 backdrop-blur-lg border-2 border-primary/10 shadow-xl rounded-2xl overflow-hidden">
       <CardContent className="p-4 sm:p-6">
-        <Tabs defaultValue="upload" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="upload" onClick={() => {setShowCamera(false); cleanupCamera()}}>
-              <Upload className="w-4 h-4 mr-2" /> Upload Image
-            </TabsTrigger>
-            <TabsTrigger value="camera" onClick={startCamera}>
-              <Camera className="w-4 h-4 mr-2" /> Use Camera
-            </TabsTrigger>
-          </TabsList>
-          
-          <div className="mt-6 aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
-            {imagePreview && (
-              <Image src={imagePreview} alt="Selected waste" layout="fill" objectFit="contain" />
-            )}
-            {showCamera && (
-              <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
-            )}
-            {!imagePreview && !showCamera && (
-              <div className="text-center text-muted-foreground">
-                <ImageIcon className="w-12 h-12 mx-auto" />
-                <p className="mt-2">Image preview will appear here</p>
-              </div>
-            )}
-            <canvas ref={canvasRef} className="hidden" />
-          </div>
+        <div className="grid w-full grid-cols-2 gap-2 mb-6">
+          <Button variant={mode === 'upload' ? 'default' : 'outline'} onClick={() => { setMode('upload'); resetState();}}>
+            <Upload className="w-4 h-4 mr-2" /> Upload Image
+          </Button>
+          <Button variant={mode === 'camera' ? 'default' : 'outline'} onClick={() => setMode('camera')}>
+            <Camera className="w-4 h-4 mr-2" /> Use Camera
+          </Button>
+        </div>
+        
+        <div className="aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
+          {imagePreview && (
+            <Image src={imagePreview} alt="Selected waste" layout="fill" objectFit="contain" />
+          )}
+          {mode === 'camera' && !imagePreview && (
+            <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
+          )}
+          {!imagePreview && mode === 'upload' && (
+            <div className="text-center text-muted-foreground">
+              <ImageIcon className="w-12 h-12 mx-auto" />
+              <p className="mt-2">Image preview will appear here</p>
+            </div>
+          )}
+           {!imagePreview && mode === 'camera' && (
+            <div className="absolute inset-0 flex items-center justify-center text-white bg-black/20">
+              <p>Camera is active</p>
+            </div>
+          )}
+          <canvas ref={canvasRef} className="hidden" />
+        </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-4">
-            {showCamera ? (
-              <Button size="lg" className="w-full" onClick={captureImage}>
-                <Camera className="mr-2" /> Capture
+        <div className="mt-6 flex flex-col sm:flex-row gap-4">
+          {mode === 'camera' ? (
+            <Button size="lg" className="w-full" onClick={captureImage} disabled={!!imagePreview}>
+              <Camera className="mr-2" /> Capture
+            </Button>
+          ) : (
+            <>
+              <Button size="lg" className="w-full" onClick={() => fileInputRef.current?.click()}>
+                <Upload className="mr-2" /> Choose File
               </Button>
+              <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
+            </>
+          )}
+
+          <Button size="lg" variant="secondary" className="w-full" onClick={clearImage} disabled={!imagePreview && mode !== 'camera'}>
+            <X className="mr-2" /> Clear
+          </Button>
+        </div>
+
+        <div className="mt-6">
+          <Button size="lg" onClick={handleClassify} disabled={!imagePreview || isLoading} className="w-full font-bold text-lg py-7">
+            {isLoading ? (
+              <Loader2 className="mr-2 h-6 w-6 animate-spin" />
             ) : (
-              <>
-                <Button size="lg" className="w-full" onClick={() => fileInputRef.current?.click()}>
-                  <Upload className="mr-2" /> Choose File
-                </Button>
-                <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
-              </>
+              <Sparkles className="mr-2 h-6 w-6" />
             )}
-
-            <Button size="lg" variant="secondary" className="w-full" onClick={clearImage} disabled={!imagePreview && !showCamera}>
-              <X className="mr-2" /> Clear
-            </Button>
-          </div>
-
-          <div className="mt-6">
-            <Button size="lg" onClick={handleClassify} disabled={!imagePreview || isLoading} className="w-full font-bold text-lg py-7">
-              {isLoading ? (
-                <Loader2 className="mr-2 h-6 w-6 animate-spin" />
-              ) : (
-                <Sparkles className="mr-2 h-6 w-6" />
-              )}
-              {isLoading ? 'Analyzing...' : 'Classify Waste'}
-            </Button>
-          </div>
-        </Tabs>
+            {isLoading ? 'Analyzing...' : 'Classify Waste'}
+          </Button>
+        </div>
         
         {(isLoading || prediction) && (
           <div className="mt-8 pt-8 border-t border-muted flex justify-center">
