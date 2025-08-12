@@ -12,7 +12,7 @@ export default function Home() {
       <header className="z-10 w-full max-w-6xl flex justify-between items-center py-4 px-2 border-b border-black">
         <div className="flex items-center gap-2">
           <Leaf className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold text-foreground tracking-tighter">
+          <h1 className="text-3xl font-bold text-foreground tracking-tighter">
             EcoVision AI
           </h1>
         </div>
