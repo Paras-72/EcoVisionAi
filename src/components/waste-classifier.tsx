@@ -9,7 +9,6 @@ import { useToast } from '@/hooks/use-toast';
 import { getWasteIcon } from '@/components/icons';
 import type { ClassifyWasteOutput } from '@/ai/flows/classify-waste';
 import { Camera, Image as ImageIcon, Loader2, Sparkles, Upload, X } from 'lucide-react';
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { EcoTips } from './eco-tips';
 
@@ -172,7 +171,8 @@ export function WasteClassifier() {
         
         <div className="aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
           {imagePreview && (
-            <Image src={imagePreview} alt="Selected waste" layout="fill" objectFit="contain" />
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={imagePreview} alt="Selected waste" className="w-full h-full object-contain" />
           )}
           {mode === 'camera' && !imagePreview && (
             <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
