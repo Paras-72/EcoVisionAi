@@ -9,7 +9,7 @@ export default function Home() {
     <div className="relative flex flex-col min-h-screen items-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-background via-secondary to-background">
       <div className="absolute top-0 left-0 w-full h-full bg-[url('/grid.svg')] bg-repeat opacity-5 dark:opacity-20"></div>
 
-      <header className="z-10 w-full max-w-6xl flex justify-between items-center py-4 px-2 border-b border-black">
+      <header className="z-10 w-full max-w-6xl flex justify-between items-center py-4 px-2">
         <div className="flex items-center gap-2">
           <Leaf className="w-8 h-8 text-primary" />
           <h1 className="text-2xl font-bold text-foreground tracking-tighter">
