@@ -171,7 +171,6 @@ export function WasteClassifier() {
         
         <div className="aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
           {imagePreview && (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={imagePreview} alt="Selected waste" className="w-full h-full object-contain" />
           )}
           {mode === 'camera' && !imagePreview && (

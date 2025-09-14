@@ -95,4 +95,3 @@ const classifyWasteFlow = ai.defineFlow(
     return output!;
   }
 );
-
