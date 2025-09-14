@@ -13,10 +13,12 @@ import { Camera, Image as ImageIcon, Loader2, Sparkles, Upload, X } from 'lucide
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { EcoTips } from './eco-tips';
 import { differenceInCalendarDays } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 type Mode = 'upload' | 'camera';
 
 export function WasteClassifier() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [prediction, setPrediction] = useState<ClassifyWasteOutput | null>(null);
@@ -65,7 +67,7 @@ export function WasteClassifier() {
       }
     } catch (err) {
       console.error("Error accessing camera:", err);
-      toast({ title: "Camera Error", description: "Could not access the camera. Please check permissions.", variant: "destructive" });
+      toast({ title: t('toast.camera_error.title'), description: t('toast.camera_error.description'), variant: "destructive" });
       setMode('upload');
     }
   };
@@ -84,7 +86,7 @@ export function WasteClassifier() {
 
   const handleClassify = async () => {
     if (!imagePreview) {
-      toast({ title: 'No image selected', description: 'Please upload or capture an image first.', variant: 'destructive' });
+      toast({ title: t('toast.no_image.title'), description: t('toast.no_image.description'), variant: 'destructive' });
       return;
     }
     setIsLoading(true);
@@ -125,7 +127,7 @@ export function WasteClassifier() {
         console.error("Failed to save to local storage", e);
       }
     } else {
-      toast({ title: 'Prediction Failed', description: result.error, variant: 'destructive' });
+      toast({ title: t('toast.prediction_failed.title'), description: result.error, variant: 'destructive' });
     }
   };
 
@@ -153,6 +155,9 @@ export function WasteClassifier() {
   const renderResult = () => {
     if (!prediction) return null;
     const Icon = getWasteIcon(prediction.category);
+    const translatedCategory = t(`categories.${prediction.category.toLowerCase()}`, prediction.category);
+    const translatedAdditionalCategories = prediction.additionalCategories?.map(cat => t(`categories.${cat.toLowerCase()}`, cat)) || [];
+    
     return (
       <div className="w-full space-y-6">
         <Card className="w-full bg-card/80 backdrop-blur-sm border-primary/20 shadow-md">
@@ -162,8 +167,8 @@ export function WasteClassifier() {
                 <Icon className="w-12 h-12 text-primary" />
               </div>
               <div className="flex-1 w-full text-center sm:text-left">
-                <h2 className="text-3xl font-bold text-foreground">{prediction.category}</h2>
-                <p className="text-sm text-muted-foreground">Confidence Score</p>
+                <h2 className="text-3xl font-bold text-foreground">{translatedCategory}</h2>
+                <p className="text-sm text-muted-foreground">{t('waste_classifier.confidence_score')}</p>
                 <div className="flex items-center gap-2 mt-2">
                   <Progress value={prediction.confidence * 100} className="w-full h-3" />
                   <span className="font-semibold text-foreground">
@@ -172,9 +177,9 @@ export function WasteClassifier() {
                 </div>
                 {prediction.additionalCategories && prediction.additionalCategories.length > 0 && (
                   <div className="mt-4">
-                    <h3 className="text-sm font-medium text-muted-foreground">Additional Categories</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('waste_classifier.additional_categories')}</h3>
                     <div className="flex flex-wrap gap-2 mt-2">
-                      {prediction.additionalCategories.map((cat, i) => (
+                      {translatedAdditionalCategories.map((cat, i) => (
                         <Badge key={i} variant="secondary">{cat}</Badge>
                       ))}
                     </div>
@@ -194,16 +199,16 @@ export function WasteClassifier() {
       <CardContent className="p-4 sm:p-6">
         <div className="grid w-full grid-cols-2 gap-2 mb-6">
           <Button variant={mode === 'upload' ? 'default' : 'outline'} onClick={() => { setMode('upload'); resetState();}}>
-            <Upload className="w-4 h-4 mr-2" /> Upload Image
+            <Upload className="w-4 h-4 mr-2" /> {t('waste_classifier.upload_image')}
           </Button>
           <Button variant={mode === 'camera' ? 'default' : 'outline'} onClick={() => setMode('camera')}>
-            <Camera className="w-4 h-4 mr-2" /> Use Camera
+            <Camera className="w-4 h-4 mr-2" /> {t('waste_classifier.use_camera')}
           </Button>
         </div>
         
         <div className="aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
           {imagePreview && (
-            <img src={imagePreview} alt="Selected waste" className="w-full h-full object-contain" />
+            <img src={imagePreview} alt={t('waste_classifier.image_alt')} className="w-full h-full object-contain" />
           )}
           {mode === 'camera' && !imagePreview && (
             <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
@@ -211,12 +216,12 @@ export function WasteClassifier() {
           {!imagePreview && mode === 'upload' && (
             <div className="text-center text-muted-foreground">
               <ImageIcon className="w-12 h-12 mx-auto" />
-              <p className="mt-2">Image preview will appear here</p>
+              <p className="mt-2">{t('waste_classifier.image_preview_placeholder')}</p>
             </div>
           )}
            {!imagePreview && mode === 'camera' && (
             <div className="absolute inset-0 flex items-center justify-center text-white bg-black/20">
-              <p>Camera is active</p>
+              <p>{t('waste_classifier.camera_active')}</p>
             </div>
           )}
           <canvas ref={canvasRef} className="hidden" />
@@ -225,19 +230,19 @@ export function WasteClassifier() {
         <div className="mt-6 flex flex-col sm:flex-row gap-4">
           {mode === 'camera' ? (
             <Button size="lg" className="w-full" onClick={captureImage} disabled={!!imagePreview}>
-              <Camera className="mr-2" /> Capture
+              <Camera className="mr-2" /> {t('waste_classifier.capture')}
             </Button>
           ) : (
             <>
               <Button size="lg" className="w-full" onClick={() => fileInputRef.current?.click()}>
-                <Upload className="mr-2" /> Choose File
+                <Upload className="mr-2" /> {t('waste_classifier.choose_file')}
               </Button>
               <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
             </>
           )}
 
           <Button size="lg" variant="secondary" className="w-full" onClick={clearImage} disabled={!imagePreview && mode !== 'camera'}>
-            <X className="mr-2" /> Clear
+            <X className="mr-2" /> {t('waste_classifier.clear')}
           </Button>
         </div>
 
@@ -248,7 +253,7 @@ export function WasteClassifier() {
             ) : (
               <Sparkles className="mr-2 h-6 w-6" />
             )}
-            {isLoading ? 'Analyzing...' : 'Classify Waste'}
+            {isLoading ? t('waste_classifier.analyzing') : t('waste_classifier.classify_waste')}
           </Button>
         </div>
         
@@ -257,8 +262,8 @@ export function WasteClassifier() {
             {isLoading && (
               <div className="text-center space-y-4 text-muted-foreground">
                 <Loader2 className="w-12 h-12 mx-auto animate-spin text-primary" />
-                <p className="font-semibold">Our AI is analyzing your image...</p>
-                <p className="text-sm">This may take a moment.</p>
+                <p className="font-semibold">{t('waste_classifier.loading_message')}</p>
+                <p className="text-sm">{t('waste_classifier.loading_submessage')}</p>
               </div>
             )}
             {renderResult()}

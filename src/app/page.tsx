@@ -1,3 +1,6 @@
+
+'use client';
+
 import { HowItWorks } from '@/components/how-it-works';
 import { WasteClassifier } from '@/components/waste-classifier';
 import { Button } from '@/components/ui/button';
@@ -5,8 +8,11 @@ import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard
 import Image from 'next/image';
 import LanguageSwitcher from '@/components/language-switcher';
 import { Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function Home() {
+  const { t } = useTranslation();
+
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <div className="relative flex flex-col min-h-screen items-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-background via-secondary to-background">
@@ -16,29 +22,29 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Leaf className="w-8 h-8 text-primary" />
             <h1 className="text-2xl font-bold text-foreground tracking-tighter">
-              EcoVision AI
+              {t('app_title')}
             </h1>
           </div>
           <nav className="hidden md:flex items-center gap-2">
             <LanguageSwitcher />
             <Button variant="ghost" asChild>
               <a href="/dashboard">
-                <LayoutDashboard className="w-4 h-4 mr-2" /> Dashboard
+                <LayoutDashboard className="w-4 h-4 mr-2" /> {t('nav.dashboard')}
               </a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#">
-                <Info className="w-4 h-4 mr-2" /> About
+                <Info className="w-4 h-4 mr-2" /> {t('nav.about')}
               </a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#">
-                <Shield className="w-4 h-4 mr-2" /> Support
+                <Shield className="w-4 h-4 mr-2" /> {t('nav.support')}
               </a>
             </Button>
             <Button variant="ghost" asChild>
               <a href="#">
-                <Mail className="w-4 h-4 mr-2" /> Contact
+                <Mail className="w-4 h-4 mr-2" /> {t('nav.contact')}
               </a>
             </Button>
           </nav>
@@ -47,10 +53,10 @@ export default function Home() {
         <main className="z-10 flex flex-col items-center w-full max-w-4xl flex-1">
           <section className="w-full text-center py-8 md:py-16">
             <h2 className="text-4xl md:text-6xl font-black text-foreground tracking-tighter">
-              AI-Powered Waste Classification
+              {t('hero.title')}
             </h2>
             <p className="max-w-2xl mx-auto mt-4 text-lg md:text-xl text-muted-foreground">
-              Snap a picture of waste, and let our AI tell you how to dispose of it responsibly. Promoting a cleaner planet, one snap at a time.
+              {t('hero.subtitle')}
             </p>
             <div className="mt-6">
               <HowItWorks />
@@ -61,8 +67,8 @@ export default function Home() {
 
           <section className="w-full mt-16 md:mt-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="space-y-4 text-center md:text-left">
-                  <h3 className="text-3xl font-bold tracking-tighter">Recycle Smarter, Not Harder</h3>
-                  <p className="text-muted-foreground text-lg">Our platform helps you easily identify recyclable materials, provides tips for proper disposal, and contributes to a more sustainable environment.</p>
+                  <h3 className="text-3xl font-bold tracking-tighter">{t('features.feature1.title')}</h3>
+                  <p className="text-muted-foreground text-lg">{t('features.feature1.description')}</p>
               </div>
               <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl">
                    <Image src="/recycling-event.jpg" alt="People participating in a recycling event" layout="fill" objectFit="cover" data-ai-hint="recycling event" />
@@ -74,8 +80,8 @@ export default function Home() {
                    <Image src="/phone-scanning-bottle.jpg" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning" />
               </div>
               <div className="space-y-4 text-center md:text-left">
-                  <h3 className="text-3xl font-bold tracking-tighter">Instant Analysis on the Go</h3>
-                  <p className="text-muted-foreground text-lg">Use your phone's camera to get immediate feedback on waste items anywhere, anytime. Our AI is ready to assist you in making eco-friendly choices.</p>
+                  <h3 className="text-3xl font-bold tracking-tighter">{t('features.feature2.title')}</h3>
+                  <p className="text-muted-foreground text-lg">{t('features.feature2.description')}</p>
               </div>
           </section>
 
@@ -89,7 +95,7 @@ export default function Home() {
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Instagram className="w-6 h-6" /></a>
           </div>
           <p>
-            Created by{' '}
+            {t('footer.created_by')}{' '}
             <span className="font-medium text-primary">
               Paras Shendre
             </span>
@@ -100,3 +106,5 @@ export default function Home() {
     </Suspense>
   );
 }
+
+    

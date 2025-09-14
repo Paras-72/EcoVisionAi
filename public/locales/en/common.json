@@ -1,16 +1,170 @@
+
 {
-    "title": "EcoVision AI - Waste Segregation & Recycling",
-    "description": "AI-powered waste classification to promote recycling and a sustainable future.",
+  "app_title": "EcoVision AI",
+  "nav": {
     "dashboard": "Dashboard",
     "about": "About",
     "support": "Support",
-    "contact": "Contact",
-    "main_heading": "AI-Powered Waste Classification",
-    "sub_heading": "Snap a picture of waste, and let our AI tell you how to dispose of it responsibly. Promoting a cleaner planet, one snap at a time.",
-    "how_it_works": "How It Works",
-    "recycle_smarter": "Recycle Smarter, Not Harder",
-    "recycle_smarter_desc": "Our platform helps you easily identify recyclable materials, provides tips for proper disposal, and contributes to a more sustainable environment.",
-    "instant_analysis": "Instant Analysis on the Go",
-    "instant_analysis_desc": "Use your phone's camera to get immediate feedback on waste items anywhere, anytime. Our AI is ready to assist you in making eco-friendly choices.",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "AI-Powered Waste Classification",
+    "subtitle": "Snap a picture of waste, and let our AI tell you how to dispose of it responsibly. Promoting a cleaner planet, one snap at a time."
+  },
+  "how_it_works": {
+    "button_text": "How It Works",
+    "title": "How EcoVision AI Works",
+    "description": "A simple 3-step process to a cleaner planet.",
+    "step1": {
+      "title": "1. Upload or Capture",
+      "description": "Choose an image of a waste item from your device or use your camera to snap a photo."
+    },
+    "step2": {
+      "title": "2. AI Analysis",
+      "description": "Our powerful AI model analyzes the image to identify the type of waste in seconds."
+    },
+    "step3": {
+      "title": "3. Get Results & Tips",
+      "description": "Receive an instant classification of the waste, along with helpful eco-friendly tips."
+    }
+  },
+  "features": {
+    "feature1": {
+      "title": "Recycle Smarter, Not Harder",
+      "description": "Our platform helps you easily identify recyclable materials, provides tips for proper disposal, and contributes to a more sustainable environment."
+    },
+    "feature2": {
+      "title": "Instant Analysis on the Go",
+      "description": "Use your phone's camera to get immediate feedback on waste items anywhere, anytime. Our AI is ready to assist you in making eco-friendly choices."
+    }
+  },
+  "footer": {
     "created_by": "Created by"
+  },
+  "waste_classifier": {
+    "upload_image": "Upload Image",
+    "use_camera": "Use Camera",
+    "image_preview_placeholder": "Image preview will appear here",
+    "camera_active": "Camera is active",
+    "image_alt": "Selected waste",
+    "capture": "Capture",
+    "choose_file": "Choose File",
+    "clear": "Clear",
+    "classify_waste": "Classify Waste",
+    "analyzing": "Analyzing...",
+    "loading_message": "Our AI is analyzing your image...",
+    "loading_submessage": "This may take a moment.",
+    "confidence_score": "Confidence Score",
+    "additional_categories": "Additional Categories"
+  },
+  "eco_tips": {
+    "title": "Eco-Friendly Tips for {{category}}"
+  },
+  "categories": {
+    "plastic": "Plastic",
+    "organic": "Organic",
+    "paper": "Paper",
+    "e-waste": "E-waste",
+    "metal": "Metal",
+    "recyclable": "Recyclable",
+    "non-recyclable": "Non-recyclable",
+    "default": "Waste"
+  },
+  "tips": {
+    "plastic": {
+      "tip1": "Rinse plastic containers before recycling to remove food residue.",
+      "tip2": "Check for the recycling symbol (a number inside a triangle) to see if it's recyclable in your area.",
+      "tip3": "Reuse plastic bags or opt for reusable shopping bags."
+    },
+    "organic": {
+      "tip1": "Start a compost bin for fruit and vegetable scraps, coffee grounds, and eggshells.",
+      "tip2": "Use organic waste as a natural fertilizer for your garden.",
+      "tip3": "Avoid putting meat, dairy, or oily foods in your home compost."
+    },
+    "paper": {
+      "tip1": "Recycle all clean and dry paper and cardboard.",
+      "tip2": "Flatten cardboard boxes to save space in your recycling bin.",
+      "tip3": "Opt for digital bills and statements to reduce paper waste."
+    },
+    "e-waste": {
+      "tip1": "Never throw electronics in the regular trash; they contain hazardous materials.",
+      "tip2": "Look for local e-waste collection events or drop-off locations.",
+      "tip3": "Consider donating or selling old electronics that are still in working condition."
+    },
+    "metal": {
+      "tip1": "Rinse food and drink cans before recycling.",
+      "tip2": "Recycle aluminum foil and trays, but make sure they are clean.",
+      "tip3": "Separate different types of metals if required by your local recycling program."
+    },
+    "recyclable": {
+      "tip1": "Ensure items are clean and dry before placing them in the recycling bin.",
+      "tip2": "Do not bag your recyclables unless your local program requires it.",
+      "tip3": "When in doubt, throw it out to avoid contaminating the recycling stream."
+    },
+    "default": {
+      "tip1": "Familiarize yourself with your local recycling guidelines.",
+      "tip2": "Try to reduce consumption to minimize waste in the first place.",
+      "tip3": "Support companies that use recycled materials and sustainable packaging."
+    }
+  },
+  "dashboard": {
+    "title": "Your Dashboard",
+    "back_to_home": "Back to Home",
+    "total_items_scanned": "Total Items Scanned",
+    "keep_up_work": "Keep up the great work!",
+    "eco_points": "Eco-Points",
+    "earn_points_per_scan": "Earn 10 points for every scan!",
+    "daily_streak": "Daily Streak",
+    "day": "Day",
+    "days": "Days",
+    "scan_every_day": "Scan every day to keep it going!",
+    "co2_saved": "CO₂ Saved (Estimated)",
+    "from_recycling_efforts": "From your recycling efforts.",
+    "category_breakdown": "Category Breakdown",
+    "no_data_yet": "No data yet.",
+    "start_classifying": "Start classifying items to see your stats!",
+    "eco_badges": "Eco Badges",
+    "clear_history": "Clear My History"
+  },
+  "badges": {
+    "firstscan": {
+      "name": "First Scan",
+      "description": "You've started your journey!"
+    },
+    "recyclerookie": {
+      "name": "Recycle Rookie",
+      "description": "10 items classified!"
+    },
+    "ecowarrior": {
+      "name": "Eco-Warrior",
+      "description": "50 items contributing to a cleaner planet!"
+    },
+    "pointcollector": {
+      "name": "Point Collector",
+      "description": "Earned 100 Eco-Points!"
+    },
+    "pointspro": {
+      "name": "Points Pro",
+      "description": "Reached 500 Eco-Points! Keep it up!"
+    },
+    "pointsmaster": {
+      "name": "Points Master",
+      "description": "1000 Eco-Points! You are a true champion!"
+    }
+  },
+  "toast": {
+    "camera_error": {
+      "title": "Camera Error",
+      "description": "Could not access the camera. Please check permissions."
+    },
+    "no_image": {
+      "title": "No image selected",
+      "description": "Please upload or capture an image first."
+    },
+    "prediction_failed": {
+      "title": "Prediction Failed"
+    }
+  }
 }
+
+    
