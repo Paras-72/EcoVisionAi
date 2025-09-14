@@ -92,6 +92,14 @@ export function WasteClassifier() {
 
     if (result.success) {
       setPrediction(result.data);
+      // Save to local storage
+      try {
+        const history = JSON.parse(localStorage.getItem('scanHistory') || '[]');
+        history.push({ category: result.data.category, timestamp: new Date().toISOString() });
+        localStorage.setItem('scanHistory', JSON.stringify(history));
+      } catch (e) {
+        console.error("Failed to save to local storage", e);
+      }
     } else {
       toast({ title: 'Prediction Failed', description: result.error, variant: 'destructive' });
     }

@@ -1,7 +1,7 @@
 import { HowItWorks } from '@/components/how-it-works';
 import { WasteClassifier } from '@/components/waste-classifier';
 import { Button } from '@/components/ui/button';
-import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram } from 'lucide-react';
+import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Home() {
@@ -17,6 +17,11 @@ export default function Home() {
           </h1>
         </div>
         <nav className="hidden md:flex items-center gap-2">
+           <Button variant="ghost" asChild>
+            <a href="/dashboard">
+              <LayoutDashboard className="w-4 h-4 mr-2" /> Dashboard
+            </a>
+          </Button>
           <Button variant="ghost" asChild>
             <a href="#">
               <Info className="w-4 h-4 mr-2" /> About
