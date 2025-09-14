@@ -1,3 +1,4 @@
+
 "use client";
 
 import { classifyImageAction } from '@/app/actions';
@@ -11,6 +12,7 @@ import type { ClassifyWasteOutput } from '@/ai/flows/classify-waste';
 import { Camera, Image as ImageIcon, Loader2, Sparkles, Upload, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { EcoTips } from './eco-tips';
+import { differenceInCalendarDays } from 'date-fns';
 
 type Mode = 'upload' | 'camera';
 
@@ -94,9 +96,31 @@ export function WasteClassifier() {
       setPrediction(result.data);
       // Save to local storage
       try {
-        const history = JSON.parse(localStorage.getItem('scanHistory') || '[]');
-        history.push({ category: result.data.category, timestamp: new Date().toISOString() });
-        localStorage.setItem('scanHistory', JSON.stringify(history));
+        const today = new Date();
+        const storedData = JSON.parse(localStorage.getItem('userData') || 'null');
+        const userData = storedData || {
+            scanHistory: [],
+            ecoPoints: 0,
+            streak: { count: 0, lastScanDate: null }
+        };
+        
+        userData.scanHistory.push({ category: result.data.category, timestamp: today.toISOString() });
+        userData.ecoPoints += 10;
+        
+        if (userData.streak.lastScanDate) {
+            const lastScan = new Date(userData.streak.lastScanDate);
+            const daysDifference = differenceInCalendarDays(today, lastScan);
+            if (daysDifference === 1) {
+                userData.streak.count += 1; // Increment streak
+            } else if (daysDifference > 1) {
+                userData.streak.count = 1; // Reset streak
+            }
+        } else {
+            userData.streak.count = 1; // First scan
+        }
+        userData.streak.lastScanDate = today.toISOString();
+        
+        localStorage.setItem('userData', JSON.stringify(userData));
       } catch (e) {
         console.error("Failed to save to local storage", e);
       }
@@ -244,3 +268,5 @@ export function WasteClassifier() {
     </Card>
   );
 }
+
+    
