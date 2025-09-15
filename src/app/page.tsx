@@ -4,12 +4,43 @@
 import { HowItWorks } from '@/components/how-it-works';
 import { WasteClassifier } from '@/components/waste-classifier';
 import { Button } from '@/components/ui/button';
-import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard } from 'lucide-react';
+import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard, Menu, Settings } from 'lucide-react';
 import Image from 'next/image';
 import LanguageSwitcher from '@/components/language-switcher';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SettingsDialog } from '@/components/settings';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import Link from 'next/link';
+
+function MobileNav() {
+  const { t } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetTrigger asChild>
+        <Button variant="outline" size="icon" className="md:hidden">
+          <Menu className="h-5 w-5" />
+          <span className="sr-only">Open Menu</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left">
+        <div className="flex flex-col gap-4 py-8">
+            <Link href="/dashboard" className="flex items-center gap-3 text-lg font-medium" onClick={() => setIsOpen(false)}>
+                <LayoutDashboard className="w-5 h-5" /> {t('nav.dashboard')}
+            </Link>
+            <Link href="#" className="flex items-center gap-3 text-lg font-medium" onClick={() => setIsOpen(false)}>
+                <Info className="w-5 h-5" /> {t('nav.about')}
+            </Link>
+            <Link href="#" className="flex items-center gap-3 text-lg font-medium" onClick={() => setIsOpen(false)}>
+                <Shield className="w-5 h-5" /> {t('nav.support')}
+            </Link>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
 
 export default function Home() {
   const { t } = useTranslation();
@@ -27,22 +58,25 @@ export default function Home() {
           </div>
           <nav className="hidden md:flex items-center gap-1">
             <Button variant="ghost" asChild>
-              <a href="/dashboard">
+              <Link href="/dashboard">
                 <LayoutDashboard className="w-4 h-4 mr-2" /> {t('nav.dashboard')}
-              </a>
+              </Link>
             </Button>
             <Button variant="ghost" asChild>
-              <a href="#">
+              <Link href="#">
                 <Info className="w-4 h-4 mr-2" /> {t('nav.about')}
-              </a>
+              </Link>
             </Button>
             <Button variant="ghost" asChild>
-              <a href="#">
+              <Link href="#">
                 <Shield className="w-4 h-4 mr-2" /> {t('nav.support')}
-              </a>
+              </Link>
             </Button>
-            <SettingsDialog />
           </nav>
+          <div className="flex items-center gap-2">
+            <SettingsDialog />
+            <MobileNav />
+          </div>
         </header>
 
         <main className="z-10 flex flex-col items-center w-full max-w-4xl flex-1 mt-8">
@@ -66,13 +100,13 @@ export default function Home() {
                   <p className="text-muted-foreground/80 text-lg">{t('features.feature1.description')}</p>
               </div>
               <div className="w-full h-80 relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-white dark:border-gray-800">
-                   <Image src="https://picsum.photos/seed/recycling-event/600/400" alt="People participating in a recycling event" layout="fill" objectFit="cover" data-ai-hint="recycling event" />
+                   <Image src="https://picsum.photos/seed/recycling-event/600/400" alt="People participating in a recycling event" fill={true} objectFit="cover" data-ai-hint="recycling event" />
               </div>
           </section>
           
           <section className="w-full my-24 md:my-32 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                <div className="w-full h-80 relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-white dark:border-gray-800 order-last md:order-first">
-                   <Image src="https://picsum.photos/seed/phone-scan/600/400" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning bottle" />
+                   <Image src="https://picsum.photos/seed/phone-scan/600/400" alt="A person holding a smartphone and scanning a plastic bottle" fill={true} objectFit="cover" data-ai-hint="phone scanning bottle" />
               </div>
               <div className="space-y-4 text-center md:text-left">
                   <h3 className="text-3xl font-bold font-poppins tracking-tight">{t('features.feature2.title')}</h3>
@@ -99,3 +133,5 @@ export default function Home() {
     </Suspense>
   );
 }
+
+    
