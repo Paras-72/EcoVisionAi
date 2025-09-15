@@ -189,10 +189,10 @@ export default function DashboardPage() {
                   <PieChart>
                     <Pie
                       data={pieData}
-                      cx="40%"
-                      cy="50%"
+                      cx="50%"
+                      cy="40%"
                       labelLine={false}
-                      outerRadius={100}
+                      outerRadius={80}
                       fill="#8884d8"
                       dataKey="value"
                       nameKey="name"
@@ -203,7 +203,7 @@ export default function DashboardPage() {
                       ))}
                     </Pie>
                     <Tooltip />
-                    <Legend layout="vertical" verticalAlign="middle" align="right" />
+                    <Legend layout="horizontal" verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 20 }}/>
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
