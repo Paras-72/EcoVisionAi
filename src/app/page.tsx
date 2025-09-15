@@ -56,24 +56,25 @@ export default function Home() {
               {t('app_title')}
             </h1>
           </div>
-          <nav className="hidden md:flex items-center gap-1">
-            <Button variant="ghost" asChild>
-              <Link href="/dashboard">
-                <LayoutDashboard className="w-4 h-4 mr-2" /> {t('nav.dashboard')}
-              </Link>
-            </Button>
-            <Button variant="ghost" asChild>
-              <Link href="#">
-                <Info className="w-4 h-4 mr-2" /> {t('nav.about')}
-              </Link>
-            </Button>
-            <Button variant="ghost" asChild>
-              <Link href="#">
-                <Shield className="w-4 h-4 mr-2" /> {t('nav.support')}
-              </Link>
-            </Button>
-          </nav>
+          
           <div className="flex items-center gap-2">
+            <nav className="hidden md:flex items-center gap-1">
+                <Button variant="ghost" asChild>
+                <Link href="/dashboard">
+                    <LayoutDashboard className="w-4 h-4 mr-2" /> {t('nav.dashboard')}
+                </Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                <Link href="#">
+                    <Info className="w-4 h-4 mr-2" /> {t('nav.about')}
+                </Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                <Link href="#">
+                    <Shield className="w-4 h-4 mr-2" /> {t('nav.support')}
+                </Link>
+                </Button>
+            </nav>
             <SettingsDialog />
             <MobileNav />
           </div>
@@ -133,5 +134,3 @@ export default function Home() {
     </Suspense>
   );
 }
-
-    
