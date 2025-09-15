@@ -77,7 +77,10 @@ export default function DashboardPage() {
   
   const getBadgeDescription = (badgeName: string) => {
     const badgeKey = `badges.${badgeName.replace(/\s+/g, '').toLowerCase()}.description`;
-    return t(badgeKey);
+    const translation = t(badgeKey);
+    // If the key is returned, it means no translation was found.
+    // In a real app you might want to have a default value.
+    return translation === badgeKey ? `Classified ${BADGES.find(b => b.name === badgeName)?.threshold} items!` : translation;
   }
 
   const clearHistory = () => {
