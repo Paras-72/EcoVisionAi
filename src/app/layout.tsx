@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Poppins } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { I18nProvider } from '@/components/i18n-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-poppins',
+});
 
 export const metadata: Metadata = {
   title: 'EcoVision AI - Waste Segregation & Recycling',
@@ -27,7 +32,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-sans antialiased', inter.variable)}>
+      <body className={cn('font-sans antialiased', inter.variable, poppins.variable)}>
         <I18nProvider>
           {children}
           <Toaster />

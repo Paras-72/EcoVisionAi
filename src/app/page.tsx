@@ -15,17 +15,16 @@ export default function Home() {
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <div className="relative flex flex-col min-h-screen items-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-background via-secondary to-background">
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('/grid.svg')] bg-repeat opacity-5 dark:opacity-20"></div>
-
-        <header className="z-10 w-full max-w-6xl flex justify-between items-center py-4 px-2">
-          <div className="flex items-center gap-2">
+      <div className="relative flex flex-col min-h-screen items-center p-4 sm:p-6 md:p-8 bg-background">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('/grid.svg')] bg-repeat opacity-[0.03] dark:opacity-5"></div>
+        <header className="z-10 w-full max-w-7xl flex justify-between items-center py-4 px-2">
+          <div className="flex items-center gap-3">
             <Leaf className="w-8 h-8 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground tracking-tighter">
+            <h1 className="text-2xl font-bold font-poppins text-foreground tracking-tighter">
               {t('app_title')}
             </h1>
           </div>
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden md:flex items-center gap-1">
             <LanguageSwitcher />
             <Button variant="ghost" asChild>
               <a href="/dashboard">
@@ -50,53 +49,51 @@ export default function Home() {
           </nav>
         </header>
 
-        <main className="z-10 flex flex-col items-center w-full max-w-4xl flex-1">
-          <section className="w-full text-center py-8 md:py-16">
-            <h2 className="text-4xl md:text-6xl font-black text-foreground tracking-tighter">
+        <main className="z-10 flex flex-col items-center w-full max-w-4xl flex-1 mt-8">
+          <section className="w-full text-center py-12 md:py-20">
+            <h2 className="text-4xl md:text-6xl font-extrabold font-poppins text-foreground tracking-tight leading-tight">
               {t('hero.title')}
             </h2>
-            <p className="max-w-2xl mx-auto mt-4 text-lg md:text-xl text-muted-foreground">
+            <p className="max-w-2xl mx-auto mt-4 text-lg text-muted-foreground/80">
               {t('hero.subtitle')}
             </p>
-            <div className="mt-6">
+            <div className="mt-8">
               <HowItWorks />
             </div>
           </section>
 
           <WasteClassifier />
 
-          <section className="w-full mt-16 md:mt-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <section className="w-full mt-24 md:mt-32 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
               <div className="space-y-4 text-center md:text-left">
-                  <h3 className="text-3xl font-bold tracking-tighter">{t('features.feature1.title')}</h3>
-                  <p className="text-muted-foreground text-lg">{t('features.feature1.description')}</p>
+                  <h3 className="text-3xl font-bold font-poppins tracking-tight">{t('features.feature1.title')}</h3>
+                  <p className="text-muted-foreground/80 text-lg">{t('features.feature1.description')}</p>
               </div>
-              <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl">
-                   <Image src="/recycling-event.jpg" alt="People participating in a recycling event" layout="fill" objectFit="cover" data-ai-hint="recycling event" />
+              <div className="w-full h-80 relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-white dark:border-gray-800">
+                   <Image src="https://picsum.photos/seed/recycling-event/600/400" alt="People participating in a recycling event" layout="fill" objectFit="cover" data-ai-hint="recycling event" />
               </div>
           </section>
           
-          <section className="w-full my-16 md:my-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-               <div className="w-full h-64 relative rounded-lg overflow-hidden shadow-xl order-last md:order-first">
-                   <Image src="/phone-scanning-bottle.jpg" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning" />
+          <section className="w-full my-24 md:my-32 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+               <div className="w-full h-80 relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-white dark:border-gray-800 order-last md:order-first">
+                   <Image src="https://picsum.photos/seed/phone-scan/600/400" alt="A person holding a smartphone and scanning a plastic bottle" layout="fill" objectFit="cover" data-ai-hint="phone scanning bottle" />
               </div>
               <div className="space-y-4 text-center md:text-left">
-                  <h3 className="text-3xl font-bold tracking-tighter">{t('features.feature2.title')}</h3>
-                  <p className="text-muted-foreground text-lg">{t('features.feature2.description')}</p>
+                  <h3 className="text-3xl font-bold font-poppins tracking-tight">{t('features.feature2.title')}</h3>
+                  <p className="text-muted-foreground/80 text-lg">{t('features.feature2.description')}</p>
               </div>
           </section>
-
-
         </main>
 
-        <footer className="w-full max-w-6xl text-center py-8 text-muted-foreground text-sm z-10 mt-16 border-t border-border">
+        <footer className="w-full max-w-7xl text-center py-8 text-muted-foreground/60 text-sm z-10 mt-16 border-t">
           <div className="flex justify-center gap-6 mb-4">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Twitter className="w-6 h-6" /></a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Facebook className="w-6 h-6" /></a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Instagram className="w-6 h-6" /></a>
+            <a href="#" className="text-muted-foreground/60 hover:text-primary transition-colors"><Twitter className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground/60 hover:text-primary transition-colors"><Facebook className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground/60 hover:text-primary transition-colors"><Instagram className="w-5 h-5" /></a>
           </div>
           <p>
             {t('footer.created_by')}{' '}
-            <span className="font-medium text-primary">
+            <span className="font-medium text-foreground">
               Paras Shendre
             </span>
             .
@@ -106,5 +103,3 @@ export default function Home() {
     </Suspense>
   );
 }
-
-    

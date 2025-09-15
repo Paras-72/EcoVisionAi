@@ -159,19 +159,19 @@ export function WasteClassifier() {
     const translatedAdditionalCategories = prediction.additionalCategories?.map(cat => t(`categories.${cat.toLowerCase()}`, cat)) || [];
     
     return (
-      <div className="w-full space-y-6">
-        <Card className="w-full bg-card/80 backdrop-blur-sm border-primary/20 shadow-md">
+      <div className="w-full space-y-6 animate-fade-in">
+        <Card className="w-full bg-card/80 backdrop-blur-sm border-primary/20 shadow-lg">
           <CardContent className="p-6">
             <div className="flex flex-col sm:flex-row items-center gap-6">
-              <div className="flex-shrink-0 p-4 bg-primary/20 rounded-full">
+              <div className="flex-shrink-0 p-4 bg-primary/10 rounded-full">
                 <Icon className="w-12 h-12 text-primary" />
               </div>
               <div className="flex-1 w-full text-center sm:text-left">
-                <h2 className="text-3xl font-bold text-foreground">{translatedCategory}</h2>
+                <h2 className="text-3xl font-bold font-poppins text-foreground">{translatedCategory}</h2>
                 <p className="text-sm text-muted-foreground">{t('waste_classifier.confidence_score')}</p>
                 <div className="flex items-center gap-2 mt-2">
-                  <Progress value={prediction.confidence * 100} className="w-full h-3" />
-                  <span className="font-semibold text-foreground">
+                  <Progress value={prediction.confidence * 100} className="w-full h-2" />
+                  <span className="font-semibold text-foreground text-sm">
                     {Math.round(prediction.confidence * 100)}%
                   </span>
                 </div>
@@ -195,18 +195,18 @@ export function WasteClassifier() {
   };
 
   return (
-    <Card className="w-full max-w-4xl bg-card/50 backdrop-blur-lg border-2 border-primary/10 shadow-xl rounded-2xl overflow-hidden">
+    <Card className="w-full max-w-4xl bg-card/60 backdrop-blur-xl border shadow-2xl shadow-primary/10 rounded-2xl overflow-hidden">
       <CardContent className="p-4 sm:p-6">
-        <div className="grid w-full grid-cols-2 gap-2 mb-6">
-          <Button variant={mode === 'upload' ? 'default' : 'outline'} onClick={() => { setMode('upload'); resetState();}}>
+        <div className="grid w-full grid-cols-2 gap-2 mb-6 rounded-lg bg-secondary/30 p-1">
+          <Button variant={mode === 'upload' ? 'secondary' : 'ghost'} className="shadow-none" onClick={() => { setMode('upload'); resetState();}}>
             <Upload className="w-4 h-4 mr-2" /> {t('waste_classifier.upload_image')}
           </Button>
-          <Button variant={mode === 'camera' ? 'default' : 'outline'} onClick={() => setMode('camera')}>
+          <Button variant={mode === 'camera' ? 'secondary' : 'ghost'} className="shadow-none" onClick={() => setMode('camera')}>
             <Camera className="w-4 h-4 mr-2" /> {t('waste_classifier.use_camera')}
           </Button>
         </div>
         
-        <div className="aspect-video w-full flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
+        <div className="aspect-video w-full flex items-center justify-center bg-muted/20 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
           {imagePreview && (
             <img src={imagePreview} alt={t('waste_classifier.image_alt')} className="w-full h-full object-contain" />
           )}
@@ -214,9 +214,10 @@ export function WasteClassifier() {
             <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
           )}
           {!imagePreview && mode === 'upload' && (
-            <div className="text-center text-muted-foreground">
-              <ImageIcon className="w-12 h-12 mx-auto" />
-              <p className="mt-2">{t('waste_classifier.image_preview_placeholder')}</p>
+            <div className="text-center text-muted-foreground p-8">
+              <ImageIcon className="w-12 h-12 mx-auto text-muted-foreground/50" />
+              <p className="mt-4 font-semibold">{t('waste_classifier.image_preview_placeholder')}</p>
+              <p className="text-sm text-muted-foreground/80 mt-1">Click below to select a file</p>
             </div>
           )}
            {!imagePreview && mode === 'camera' && (
@@ -234,20 +235,20 @@ export function WasteClassifier() {
             </Button>
           ) : (
             <>
-              <Button size="lg" className="w-full" onClick={() => fileInputRef.current?.click()}>
+              <Button size="lg" className="w-full" onClick={() => fileInputRef.current?.click()} disabled={!!imagePreview}>
                 <Upload className="mr-2" /> {t('waste_classifier.choose_file')}
               </Button>
               <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
             </>
           )}
 
-          <Button size="lg" variant="secondary" className="w-full" onClick={clearImage} disabled={!imagePreview && mode !== 'camera'}>
+          <Button size="lg" variant="outline" className="w-full" onClick={clearImage} disabled={!imagePreview && mode !== 'camera'}>
             <X className="mr-2" /> {t('waste_classifier.clear')}
           </Button>
         </div>
 
-        <div className="mt-6">
-          <Button size="lg" onClick={handleClassify} disabled={!imagePreview || isLoading} className="w-full font-bold text-lg py-7">
+        <div className="mt-4">
+          <Button size="lg" onClick={handleClassify} disabled={!imagePreview || isLoading} className="w-full font-bold text-lg py-7 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
             {isLoading ? (
               <Loader2 className="mr-2 h-6 w-6 animate-spin" />
             ) : (
@@ -258,11 +259,11 @@ export function WasteClassifier() {
         </div>
         
         {(isLoading || prediction) && (
-          <div className="mt-8 pt-8 border-t border-muted flex justify-center">
+          <div className="mt-8 pt-8 border-t flex justify-center">
             {isLoading && (
-              <div className="text-center space-y-4 text-muted-foreground">
+              <div className="text-center space-y-4 text-muted-foreground animate-fade-in">
                 <Loader2 className="w-12 h-12 mx-auto animate-spin text-primary" />
-                <p className="font-semibold">{t('waste_classifier.loading_message')}</p>
+                <p className="font-semibold text-foreground">{t('waste_classifier.loading_message')}</p>
                 <p className="text-sm">{t('waste_classifier.loading_submessage')}</p>
               </div>
             )}
@@ -273,5 +274,3 @@ export function WasteClassifier() {
     </Card>
   );
 }
-
-    
