@@ -50,7 +50,7 @@ const BADGES = [
     { name: 'First Scan', threshold: 1, type: 'scans' },
     { name: 'Recycle Rookie', threshold: 10, type: 'scans' },
     { name: 'Eco-Warrior', threshold: 50, type: 'scans' },
-    { name: 'Scan Superstar', threshold: 100, type: 'scans' },
+    { name: 'Scan-Superstar', threshold: 100, type: 'scans' },
     { name: 'Classification King', threshold: 250, type: 'scans' },
     { name: 'Point Collector', threshold: 100, type: 'points' },
     { name: 'Points Pro', threshold: 500, type: 'points' },
@@ -84,7 +84,7 @@ export default function DashboardPage() {
   const getBadgeDescription = (badgeName: string) => {
     const badge = BADGES.find(b => b.name === badgeName);
     if (!badge) return '';
-    const badgeKey = `badges.${badgeName.replace(/\s+/g, '').toLowerCase()}.description`;
+    const badgeKey = `badges.${badgeName.replace(/\s+/g, '-').toLowerCase()}.description`;
     const translation = t(badgeKey);
     // A simple check to see if the key was returned instead of a value
     if (translation === badgeKey || !translation) {
@@ -262,7 +262,7 @@ export default function DashboardPage() {
                           <BadgeIcon className="w-6 h-6" />
                       </div>
                       <div className={`flex-1 min-w-0 ${!isEarned ? 'opacity-80' : ''}`}>
-                        <h4 className="font-semibold break-words">{t(`badges.${badge.name.replace(/\s+/g, '').toLowerCase()}.name`)}</h4>
+                        <h4 className="font-semibold break-words">{t(`badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.name`)}</h4>
                         <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge.name)}</p>
                       </div>
                     </div>
