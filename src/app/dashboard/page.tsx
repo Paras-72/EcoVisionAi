@@ -22,6 +22,7 @@ import { getWasteIcon } from '@/components/icons';
 import { EcoTips } from '@/components/eco-tips';
 import { Separator } from '@/components/ui/separator';
 import { formatDistanceToNow } from 'date-fns';
+import { enUS, hi, mr } from 'date-fns/locale';
 
 type ScanHistoryItem = {
   category: string;
@@ -152,6 +153,13 @@ export default function DashboardPage() {
       setUserData({ scanHistory: [], ecoPoints: 0, streak: { count: 0, lastScanDate: null }});
     }
   }, []);
+
+  const getLocale = () => {
+    const lang = i18n.language;
+    if (lang === 'hi') return hi;
+    if (lang === 'mr') return mr;
+    return enUS;
+  }
   
   const getBadgeDescription = (badge: (typeof BADGES)[0]) => {
     const badgeKey = `badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.description`;
@@ -339,7 +347,7 @@ export default function DashboardPage() {
                                 <p className="font-semibold">{translatedCategory}</p>
                                 <p className="text-sm text-muted-foreground flex items-center gap-1">
                                   <Clock className="w-3 h-3"/>
-                                  {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true, locale: i18n.language === 'hi' ? require('date-fns/locale/hi') : i18n.language === 'mr' ? require('date-fns/locale/mr') : require('date-fns/locale/en-US')})}
+                                  {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true, locale: getLocale() })}
                                 </p>
                             </div>
                             <div className="flex-shrink-0 p-2 bg-primary/10 rounded-full ml-4">
