@@ -5,13 +5,28 @@ import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Home, Trash2, Award, CloudOff, Flame, Star } from 'lucide-react';
+import { Home, Trash2, Award, CloudOff, Flame, Star, History } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+import Image from 'next/image';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { getWasteIcon } from '@/components/icons';
+import { EcoTips } from '@/components/eco-tips';
 
 type ScanHistoryItem = {
   category: string;
+  confidence: number;
+  additionalCategories?: string[];
   timestamp: string;
+  image: string;
 };
 
 type UserData = {
@@ -63,6 +78,61 @@ const BADGES = [
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ff4d4d'];
 
+function ScanDetailDialog({ item, children }: { item: ScanHistoryItem, children: React.ReactNode }) {
+    const { t } = useTranslation();
+    const Icon = getWasteIcon(item.category);
+    const translatedCategory = t(`categories.${item.category.toLowerCase()}`, item.category);
+    const translatedAdditionalCategories = item.additionalCategories?.map(cat => t(`categories.${cat.toLowerCase()}`, cat)) || [];
+
+    return (
+        <Dialog>
+            <DialogTrigger asChild>{children}</DialogTrigger>
+            <DialogContent className="max-w-2xl">
+                <DialogHeader>
+                    <DialogTitle>{t('dashboard.scan_details')}</DialogTitle>
+                </DialogHeader>
+                <div className="grid md:grid-cols-2 gap-6 pt-4">
+                    <div className="relative aspect-square rounded-lg overflow-hidden border">
+                         <Image src={item.image} alt={translatedCategory} layout="fill" objectFit="contain" />
+                    </div>
+                    <div className="space-y-6">
+                        <Card>
+                            <CardContent className="p-4">
+                               <div className="flex items-center gap-4">
+                                    <div className="flex-shrink-0 p-3 bg-primary/10 rounded-full">
+                                        <Icon className="w-8 h-8 text-primary" />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h2 className="text-2xl font-bold">{translatedCategory}</h2>
+                                        <p className="text-sm text-muted-foreground">{t('waste_classifier.confidence_score')}</p>
+                                        <div className="flex items-center gap-2 mt-1">
+                                            <Progress value={item.confidence * 100} className="w-full h-2" />
+                                            <span className="font-semibold text-foreground text-sm">
+                                                {Math.round(item.confidence * 100)}%
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                {translatedAdditionalCategories.length > 0 && (
+                                     <div className="mt-4">
+                                        <h3 className="text-sm font-medium text-muted-foreground">{t('waste_classifier.additional_categories')}</h3>
+                                        <div className="flex flex-wrap gap-2 mt-2">
+                                        {translatedAdditionalCategories.map((cat, i) => (
+                                            <Badge key={i} variant="secondary">{cat}</Badge>
+                                        ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </CardContent>
+                        </Card>
+                         <EcoTips category={item.category} />
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export default function DashboardPage() {
   const { t } = useTranslation();
   const [userData, setUserData] = useState<UserData>({ scanHistory: [], ecoPoints: 0, streak: { count: 0, lastScanDate: null }});
@@ -84,7 +154,7 @@ export default function DashboardPage() {
   const getBadgeDescription = (badgeName: string) => {
     const badge = BADGES.find(b => b.name === badgeName);
     if (!badge) return '';
-    const badgeKey = `badges.${badgeName.replace(/\s+/g, '-').toLowerCase()}.description`;
+    const badgeKey = `badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.description`;
     const translation = t(badgeKey);
     // A simple check to see if the key was returned instead of a value
     if (translation === badgeKey || !translation) {
@@ -119,6 +189,8 @@ export default function DashboardPage() {
     name: t(`categories.${name.toLowerCase()}`, name),
     value,
   }));
+  
+  const recentHistory = [...userData.scanHistory].reverse().slice(0, 10);
 
   const totalImpact = userData.scanHistory.reduce(
     (acc, item) => {
@@ -255,7 +327,7 @@ export default function DashboardPage() {
               {sortedBadges.map((badge) => {
                   const progress = getBadgeProgress(badge);
                   const isEarned = progress >= badge.threshold;
-                  const BadgeIcon = Award; // All badges use Award for now
+                  const BadgeIcon = Award;
                   return (
                     <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-secondary'}`}>
                       <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-50'}`}>
@@ -271,6 +343,37 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className="mt-8">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                    <History /> {t('dashboard.recent_scans')}
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                {recentHistory.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                        {recentHistory.map((item) => (
+                           <ScanDetailDialog key={item.timestamp} item={item}>
+                             <button className="relative aspect-square w-full rounded-lg overflow-hidden border-2 border-transparent hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                                <Image src={item.image} alt={item.category} layout="fill" objectFit="cover" />
+                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <p className="text-white text-sm font-semibold text-center px-2">{t(`categories.${item.category.toLowerCase()}`, item.category)}</p>
+                                </div>
+                            </button>
+                           </ScanDetailDialog>
+                        ))}
+                    </div>
+                ) : (
+                     <div className="flex flex-col items-center justify-center py-12 text-muted-foreground text-center">
+                        <History className="w-12 h-12" />
+                        <p className="mt-4 font-semibold">{t('dashboard.no_history_title')}</p>
+                        <p className="text-sm">{t('dashboard.no_history_description')}</p>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+
         <div className="mt-8 text-center">
             <Button variant="destructive" onClick={clearHistory}>{t('dashboard.clear_history')}</Button>
         </div>

@@ -143,7 +143,13 @@ export function WasteClassifier() {
             streak: { count: 0, lastScanDate: null }
         };
         
-        userData.scanHistory.push({ category: result.data.category, timestamp: today.toISOString() });
+        const scanItem = {
+          ...result.data,
+          timestamp: today.toISOString(),
+          image: imagePreview,
+        };
+        
+        userData.scanHistory.push(scanItem);
         userData.ecoPoints += 10;
         
         if (userData.streak.lastScanDate) {
@@ -321,5 +327,3 @@ export function WasteClassifier() {
     </Card>
   );
 }
-
-    
