@@ -81,7 +81,7 @@ export default function DashboardPage() {
     const badgeKey = `badges.${badgeName.replace(/\s+/g, '').toLowerCase()}.description`;
     const translation = t(badgeKey);
     // A simple check to see if the key was returned instead of a value
-    if (translation === badgeKey) {
+    if (translation === badgeKey || !translation) {
         if (badge.type === 'scans') {
             return `Classified ${badge.threshold} items!`;
         } else if (badge.type === 'points') {
@@ -131,6 +131,12 @@ export default function DashboardPage() {
       }
       return 0;
   }
+  
+  const sortedBadges = [...BADGES].sort((a, b) => {
+    const aIsEarned = getBadgeProgress(a) >= a.threshold;
+    const bIsEarned = getBadgeProgress(b) >= b.threshold;
+    return bIsEarned - aIsEarned;
+  });
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-background via-secondary to-background p-4 sm:p-6 md:p-8">
@@ -235,7 +241,7 @@ export default function DashboardPage() {
               <CardTitle>{t('dashboard.eco_badges')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {BADGES.map((badge) => {
+              {sortedBadges.map((badge) => {
                   const progress = getBadgeProgress(badge);
                   const isEarned = progress >= badge.threshold;
                   const BadgeIcon = Award; // All badges use Award for now
