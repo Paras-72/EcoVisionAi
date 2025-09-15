@@ -232,7 +232,7 @@ export default function DashboardPage() {
                   const isEarned = progress >= badge.threshold;
                   const BadgeIcon = Award; // All badges use Award for now
                   return (
-                    <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-muted/50 opacity-50'}`}>
+                    <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-muted/50 opacity-70'}`}>
                       <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
