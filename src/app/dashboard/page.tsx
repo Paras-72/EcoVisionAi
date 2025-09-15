@@ -146,7 +146,7 @@ export default function DashboardPage() {
   const sortedBadges = [...BADGES].sort((a, b) => {
     const aIsEarned = getBadgeProgress(a) >= a.threshold;
     const bIsEarned = getBadgeProgress(b) >= b.threshold;
-    return bIsEarned - aIsEarned;
+    return (bIsEarned ? 1 : 0) - (aIsEarned ? 1 : 0);
   });
 
   return (
@@ -261,8 +261,8 @@ export default function DashboardPage() {
                       <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-50'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
-                      <div className={!isEarned ? 'opacity-80' : ''}>
-                        <h4 className="font-semibold">{t(`badges.${badge.name.replace(/\s+/g, '').toLowerCase()}.name`)}</h4>
+                      <div className={`flex-1 min-w-0 ${!isEarned ? 'opacity-80' : ''}`}>
+                        <h4 className="font-semibold break-words">{t(`badges.${badge.name.replace(/\s+/g, '').toLowerCase()}.name`)}</h4>
                         <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge.name)}</p>
                       </div>
                     </div>
