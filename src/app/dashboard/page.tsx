@@ -80,7 +80,15 @@ export default function DashboardPage() {
     if (!badge) return '';
     const badgeKey = `badges.${badgeName.replace(/\s+/g, '').toLowerCase()}.description`;
     const translation = t(badgeKey);
-    return translation === badgeKey ? `Classified ${badge.threshold} items!` : translation;
+    // A simple check to see if the key was returned instead of a value
+    if (translation === badgeKey) {
+        if (badge.type === 'scans') {
+            return `Classified ${badge.threshold} items!`;
+        } else if (badge.type === 'points') {
+            return `Earned ${badge.threshold} Eco-Points!`;
+        }
+    }
+    return translation;
   }
 
   const clearHistory = () => {
@@ -232,8 +240,8 @@ export default function DashboardPage() {
                   const isEarned = progress >= badge.threshold;
                   const BadgeIcon = Award; // All badges use Award for now
                   return (
-                    <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-muted/50 opacity-70'}`}>
-                      <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground'}`}>
+                    <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-muted/50'}`}>
+                      <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-70'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
                       <div>
