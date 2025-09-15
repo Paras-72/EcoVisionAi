@@ -241,12 +241,12 @@ export default function DashboardPage() {
                   const BadgeIcon = Award; // All badges use Award for now
                   return (
                     <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-muted/50'}`}>
-                      <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-70'}`}>
+                      <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-50'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
                       <div>
                         <h4 className="font-semibold">{t(`badges.${badge.name.replace(/\s+/g, '').toLowerCase()}.name`)}</h4>
-                        <p className="text-xs text-muted-foreground">{getBadgeDescription(badge.name)}</p>
+                        <p className={`text-xs ${isEarned ? 'text-muted-foreground' : ''}`}>{getBadgeDescription(badge.name)}</p>
                       </div>
                     </div>
                   )
