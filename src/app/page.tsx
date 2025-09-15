@@ -51,6 +51,9 @@ export default function Home() {
 
         <main className="z-10 flex flex-col items-center w-full max-w-4xl flex-1 mt-8">
           <section className="w-full text-center py-12 md:py-20">
+             <div className="w-full h-80 relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 border-4 border-white dark:border-gray-800 mb-8">
+                   <Image src="https://picsum.photos/seed/waste-recycling/600/400" alt="Various types of waste being sorted for recycling" layout="fill" objectFit="cover" data-ai-hint="waste recycling" />
+              </div>
             <h2 className="text-4xl md:text-6xl font-extrabold font-poppins text-foreground tracking-tight leading-tight">
               {t('hero.title')}
             </h2>
