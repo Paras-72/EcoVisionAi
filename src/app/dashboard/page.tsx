@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Home, Trash2, Award, CloudOff, Flame, Star, History } from 'lucide-react';
+import { Home, Trash2, Award, CloudOff, Flame, Star, History, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
@@ -21,6 +21,7 @@ import { Progress } from '@/components/ui/progress';
 import { getWasteIcon } from '@/components/icons';
 import { EcoTips } from '@/components/eco-tips';
 import { Separator } from '@/components/ui/separator';
+import { formatDistanceToNow } from 'date-fns';
 
 type ScanHistoryItem = {
   category: string;
@@ -135,7 +136,7 @@ function ScanDetailDialog({ item, children }: { item: ScanHistoryItem, children:
 }
 
 export default function DashboardPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [userData, setUserData] = useState<UserData>({ scanHistory: [], ecoPoints: 0, streak: { count: 0, lastScanDate: null }});
   const [isClient, setIsClient] = useState(false);
 
@@ -324,18 +325,31 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 {recentHistory.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                        {recentHistory.map((item) => (
-                           <ScanDetailDialog key={item.timestamp} item={item}>
-                             <button className="relative aspect-square w-full rounded-lg overflow-hidden border-2 border-transparent hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
-                                <Image src={item.image} alt={item.category} fill={true} objectFit="cover" />
-                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                    <p className="text-white text-sm font-semibold text-center px-2">{t(`categories.${item.category.toLowerCase()}`, item.category)}</p>
-                                </div>
-                            </button>
-                           </ScanDetailDialog>
-                        ))}
-                    </div>
+                  <div className="flex flex-col gap-4">
+                    {recentHistory.map((item) => {
+                      const Icon = getWasteIcon(item.category);
+                      const translatedCategory = t(`categories.${item.category.toLowerCase()}`, item.category);
+                      return (
+                        <ScanDetailDialog key={item.timestamp} item={item}>
+                          <button className="flex items-center w-full p-3 rounded-lg text-left transition-colors hover:bg-secondary">
+                            <div className="relative aspect-square w-12 h-12 rounded-md overflow-hidden mr-4 border">
+                                <Image src={item.image} alt={translatedCategory} fill={true} objectFit="cover" />
+                            </div>
+                            <div className="flex-1">
+                                <p className="font-semibold">{translatedCategory}</p>
+                                <p className="text-sm text-muted-foreground flex items-center gap-1">
+                                  <Clock className="w-3 h-3"/>
+                                  {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true, locale: i18n.language === 'hi' ? require('date-fns/locale/hi') : i18n.language === 'mr' ? require('date-fns/locale/mr') : require('date-fns/locale/en-US')})}
+                                </p>
+                            </div>
+                            <div className="flex-shrink-0 p-2 bg-primary/10 rounded-full ml-4">
+                                <Icon className="w-5 h-5 text-primary" />
+                            </div>
+                          </button>
+                        </ScanDetailDialog>
+                      );
+                    })}
+                  </div>
                 ) : (
                      <div className="flex flex-col items-center justify-center py-12 text-muted-foreground text-center">
                         <History className="w-12 h-12" />
@@ -355,13 +369,16 @@ export default function DashboardPage() {
                   const progress = getBadgeProgress(badge);
                   const isEarned = progress >= badge.threshold;
                   const BadgeIcon = Award;
+                  const translationKey = `badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.name`;
+                  const badgeName = t(translationKey);
+                  
                   return (
                     <div key={badge.name} className={`flex items-center gap-4 p-3 rounded-lg ${isEarned ? 'bg-primary/10' : 'bg-secondary'}`}>
                       <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-50'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
                       <div className={`flex-1 min-w-0 ${!isEarned ? 'opacity-80' : ''}`}>
-                        <h4 className="font-semibold break-words">{t(`badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.name`)}</h4>
+                        <h4 className="font-semibold break-words">{badgeName}</h4>
                         <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge)}</p>
                       </div>
                     </div>
@@ -378,6 +395,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-
-    
