@@ -8,130 +8,48 @@
     "contact": "Contact"
   },
   "hero": {
-    "title": "Turn Your Waste into Wisdom",
-    "subtitle": "Snap a photo, and let our AI classify your waste, helping you recycle smarter and live greener."
+    "title": "Classify Waste, Inspire Change",
+    "subtitle": "Use the power of AI to identify waste types from your camera or uploads. Get instant classification, learn recycling tips, and track your environmental impact."
   },
   "how_it_works": {
     "button_text": "How It Works",
-    "title": "A Simple Path to Smart Recycling",
-    "description": "Our app makes waste classification effortless. Follow these simple steps to contribute to a healthier planet.",
+    "title": "Three Simple Steps",
+    "description": "Our process is designed to be quick, easy, and informative.",
     "step1": {
-      "title": "Upload or Snap a Photo",
-      "description": "Choose an image from your gallery or use your camera to capture the waste item."
+      "title": "Upload or Scan",
+      "description": "Capture a photo of a waste item with your camera or upload an existing image."
     },
     "step2": {
-      "title": "AI-Powered Analysis",
-      "description": "Our intelligent system analyzes the image to identify the type of waste."
+      "title": "AI Analysis",
+      "description": "Our AI model analyzes the image to determine the waste category with a confidence score."
     },
     "step3": {
-      "title": "Get Instant Results & Tips",
-      "description": "Receive the waste category and actionable tips for proper disposal and recycling."
+      "title": "Learn & Recycle",
+      "description": "Receive the classification result along with practical tips on how to recycle the item properly."
     }
-  },
-  "features": {
-    "feature1": {
-        "title": "Join a Community of Eco-Warriors",
-        "description": "Track your progress, earn badges, and see your positive impact on the environment. Every item you classify contributes to a global movement for a cleaner future."
-    },
-    "feature2": {
-        "title": "Instant Classification on the Go",
-        "description": "Whether you're at home or out and about, get immediate feedback on how to dispose of your waste responsibly. It's like having a recycling expert in your pocket."
-    }
-  },
-  "footer": {
-    "created_by": "Created by"
   },
   "waste_classifier": {
     "upload_image": "Upload Image",
     "use_camera": "Use Camera",
-    "image_alt": "Waste image preview",
-    "drag_drop_or_click": "Drag & drop a file or click to upload",
-    "drop_file": "Drop the file to upload",
-    "image_preview_placeholder": "A preview of your image will appear here.",
-    "camera_active": "Camera is active. Point it at an object.",
+    "image_alt": "Waste preview",
+    "drop_file": "Drop the file here...",
+    "drag_drop_or_click": "Drag 'n' drop a file here, or click to select a file",
+    "image_preview_placeholder": "Image preview will appear here.",
+    "camera_active": "Camera is active. Point at an object.",
     "capture": "Capture",
     "choose_file": "Choose File",
     "clear": "Clear",
-    "classify_waste": "Classify Waste",
     "analyzing": "Analyzing...",
+    "classify_waste": "Classify Waste",
     "loading_message": "Our AI is analyzing your image...",
     "loading_submessage": "This may take a few moments. Great things are worth the wait!",
     "confidence_score": "Confidence Score",
-    "additional_categories": "Additional Categories",
-    "eco_tips_title": "Eco-Tips for"
+    "additional_categories": "Possible Alternatives",
+    "learn_more": "Learn More"
   },
   "eco_tips": {
     "title": "Recycling Tips for {{category}}",
-    "error_message": "Could not load tips at this moment. Please try again later."
-  },
-  "dashboard": {
-    "title": "Your Eco Dashboard",
-    "back_to_home": "Back to Home",
-    "total_items_scanned": "Total Items Scanned",
-    "keep_up_work": "Keep up the great work!",
-    "eco_points": "Eco-Points",
-    "earn_points_per_scan": "Earn points for every scan.",
-    "daily_streak": "Daily Streak",
-    "day": "Day",
-    "days": "Days",
-    "scan_every_day": "Scan every day to build your streak.",
-    "co2_saved": "CO2 Saved (Est.)",
-    "from_recycling_efforts": "From your recycling efforts.",
-    "category_breakdown": "Category Breakdown",
-    "no_data_yet": "No data to display yet.",
-    "start_classifying": "Start classifying items to see your stats!",
-    "eco_badges": "Eco Badges",
-    "clear_history": "Clear History"
-  },
-  "badges": {
-    "firstscan": {
-        "name": "First Scan",
-        "description": "You've started your journey!"
-    },
-    "recyclerookie": {
-        "name": "Recycle Rookie",
-        "description": "10 items classified!"
-    },
-    "ecowarrior": {
-        "name": "Eco-Warrior",
-        "description": "50 items classified!"
-    },
-    "scansuperstar": {
-      "name": "Scan-Superstar",
-      "description": "Classified 100 items!"
-    },
-    "classificationking": {
-      "name": "Classification King",
-      "description": "Classified 250 items!"
-    },
-    "pointcollector": {
-        "name": "Point Collector",
-        "description": "Earned 100 Eco-Points!"
-    },
-    "pointspro": {
-        "name": "Points Pro",
-        "description": "Reached 500 Eco-Points! Keep it up!"
-    },
-    "pointsmaster": {
-        "name": "Points Master",
-        "description": "1000 Eco-Points! You are a true champion!"
-    },
-    "ecolegend": {
-      "name": "Eco-Legend",
-      "description": "Earned 2500 Eco-Points!"
-    },
-    "pointtycoon": {
-      "name": "Point Tycoon",
-      "description": "Earned 5000 Eco-Points!"
-    },
-    "weeklystreak": {
-        "name": "Weekly Streak",
-        "description": "Maintained a 7-day streak!"
-    },
-    "monthlystreak": {
-        "name": "Monthly Streak",
-        "description": "Maintained a 30-day streak!"
-    }
+    "error_message": "Could not load tips at this moment."
   },
   "categories": {
     "plastic": "Plastic",
@@ -141,7 +59,81 @@
     "organic": "Organic",
     "recyclable": "Recyclable",
     "non-recyclable": "Non-recyclable",
-    "glass": "Glass"
+    "glass": "Glass",
+    "cardboard": "Cardboard",
+    "textiles": "Textiles"
+  },
+  "dashboard": {
+    "title": "Eco Dashboard",
+    "back_to_home": "Back to Home",
+    "total_items_scanned": "Total Items Classified",
+    "keep_up_work": "Keep up the great work!",
+    "eco_points": "Eco-Points",
+    "earn_points_per_scan": "Earn points for every classification.",
+    "daily_streak": "Daily Streak",
+    "day": "Day",
+    "days": "Days",
+    "scan_every_day": "Classify an item every day to build your streak.",
+    "co2_saved": "CO2 Saved (Est.)",
+    "from_recycling_efforts": "Based on your classification history.",
+    "category_breakdown": "Category Breakdown",
+    "no_data_yet": "No data to display yet.",
+    "start_classifying": "Start classifying items to see your progress!",
+    "eco_badges": "Eco Badges",
+    "clear_history": "Clear History & Progress"
+  },
+  "badges": {
+    "first-scan": {
+      "name": "First Scan",
+      "description": "Classified 1 item!"
+    },
+    "recycle-rookie": {
+      "name": "Recycle Rookie",
+      "description": "Classified 10 items!"
+    },
+    "eco-warrior": {
+      "name": "Eco-Warrior",
+      "description": "Classified 50 items!"
+    },
+    "scan-superstar": {
+      "name": "Scan-Superstar",
+      "description": "Classified 100 items!"
+    },
+    "classification-king": {
+      "name": "Classification King",
+      "description": "Classified 250 items!"
+    },
+    "point-collector": {
+      "name": "Point Collector",
+      "description": "Earned 100 Eco-Points!"
+    },
+    "points-pro": {
+      "name": "Points Pro",
+      "description": "Earned 500 Eco-Points!"
+    },
+    "points-master": {
+      "name": "Points Master",
+      "description": "Earned 1000 Eco-Points!"
+    },
+    "eco-legend": {
+      "name": "Eco-Legend",
+      "description": "Earned 2500 Eco-Points!"
+    },
+    "point-tycoon": {
+      "name": "Point Tycoon",
+      "description": "Earned 5000 Eco-Points!"
+    },
+    "weekly-streak": {
+      "name": "Weekly Streak",
+      "description": "Maintained a 7-day streak!"
+    },
+    "monthly-streak": {
+      "name": "Monthly Streak",
+      "description": "Maintained a 30-day streak!"
+    }
+  },
+  "footer": {
+    "created_by": "Created by"
   },
   "toast": {
     "camera_error": {
@@ -150,14 +142,15 @@
     },
     "invalid_file": {
       "title": "Invalid File",
-      "description": "Please select an image file."
+      "description": "Please select a valid image file."
     },
     "no_image": {
       "title": "No Image",
-      "description": "Please select an image to classify."
+      "description": "Please upload or capture an image first."
     },
     "prediction_failed": {
-      "title": "Prediction Failed"
+      "title": "Classification Failed",
+      "description": "Could not classify the image. Please try again."
     }
   }
 }
