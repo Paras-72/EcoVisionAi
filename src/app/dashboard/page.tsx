@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { getWasteIcon } from '@/components/icons';
 import { EcoTips } from '@/components/eco-tips';
+import { Separator } from '@/components/ui/separator';
 
 type ScanHistoryItem = {
   category: string;
@@ -93,7 +94,7 @@ function ScanDetailDialog({ item, children }: { item: ScanHistoryItem, children:
                 </DialogHeader>
                 <div className="grid md:grid-cols-2 gap-6 pt-4">
                     <div className="relative aspect-square rounded-lg overflow-hidden border">
-                         <Image src={item.image} alt={translatedCategory} layout="fill" objectFit="contain" />
+                         <Image src={item.image} alt={translatedCategory} fill={true} objectFit="contain" />
                     </div>
                     <div className="space-y-6">
                         <Card>
@@ -151,9 +152,7 @@ export default function DashboardPage() {
     }
   }, []);
   
-  const getBadgeDescription = (badgeName: string) => {
-    const badge = BADGES.find(b => b.name === badgeName);
-    if (!badge) return '';
+  const getBadgeDescription = (badge: (typeof BADGES)[0]) => {
     const badgeKey = `badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.description`;
     const translation = t(badgeKey);
     // A simple check to see if the key was returned instead of a value
@@ -317,6 +316,34 @@ export default function DashboardPage() {
                 </div>
               )}
             </CardContent>
+            <Separator className="my-4" />
+             <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                    <History /> {t('dashboard.recent_scans')}
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                {recentHistory.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        {recentHistory.map((item) => (
+                           <ScanDetailDialog key={item.timestamp} item={item}>
+                             <button className="relative aspect-square w-full rounded-lg overflow-hidden border-2 border-transparent hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                                <Image src={item.image} alt={item.category} fill={true} objectFit="cover" />
+                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <p className="text-white text-sm font-semibold text-center px-2">{t(`categories.${item.category.toLowerCase()}`, item.category)}</p>
+                                </div>
+                            </button>
+                           </ScanDetailDialog>
+                        ))}
+                    </div>
+                ) : (
+                     <div className="flex flex-col items-center justify-center py-12 text-muted-foreground text-center">
+                        <History className="w-12 h-12" />
+                        <p className="mt-4 font-semibold">{t('dashboard.no_history_title')}</p>
+                        <p className="text-sm">{t('dashboard.no_history_description')}</p>
+                    </div>
+                )}
+            </CardContent>
           </Card>
 
           <Card>
@@ -335,7 +362,7 @@ export default function DashboardPage() {
                       </div>
                       <div className={`flex-1 min-w-0 ${!isEarned ? 'opacity-80' : ''}`}>
                         <h4 className="font-semibold break-words">{t(`badges.${badge.name.replace(/\s+/g, '-').toLowerCase()}.name`)}</h4>
-                        <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge.name)}</p>
+                        <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge)}</p>
                       </div>
                     </div>
                   )
@@ -344,36 +371,6 @@ export default function DashboardPage() {
           </Card>
         </div>
 
-        <Card className="mt-8">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                    <History /> {t('dashboard.recent_scans')}
-                </CardTitle>
-            </CardHeader>
-            <CardContent>
-                {recentHistory.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-                        {recentHistory.map((item) => (
-                           <ScanDetailDialog key={item.timestamp} item={item}>
-                             <button className="relative aspect-square w-full rounded-lg overflow-hidden border-2 border-transparent hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
-                                <Image src={item.image} alt={item.category} layout="fill" objectFit="cover" />
-                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                    <p className="text-white text-sm font-semibold text-center px-2">{t(`categories.${item.category.toLowerCase()}`, item.category)}</p>
-                                </div>
-                            </button>
-                           </ScanDetailDialog>
-                        ))}
-                    </div>
-                ) : (
-                     <div className="flex flex-col items-center justify-center py-12 text-muted-foreground text-center">
-                        <History className="w-12 h-12" />
-                        <p className="mt-4 font-semibold">{t('dashboard.no_history_title')}</p>
-                        <p className="text-sm">{t('dashboard.no_history_description')}</p>
-                    </div>
-                )}
-            </CardContent>
-        </Card>
-
         <div className="mt-8 text-center">
             <Button variant="destructive" onClick={clearHistory}>{t('dashboard.clear_history')}</Button>
         </div>
@@ -381,3 +378,6 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+
+    
