@@ -7,34 +7,34 @@
     "contact": "Contact"
   },
   "hero": {
-    "title": "Turn Your Waste Into Wisdom",
-    "subtitle": "Snap a photo, and let our AI classify your waste. Get smart recycling tips and track your environmental impact. It's that simple."
+    "title": "Classify Waste, Simplify Recycling",
+    "subtitle": "Snap a photo, and our AI will tell you how to dispose of your waste responsibly. Join us in making the world a greener place, one scan at a time."
   },
   "how_it_works": {
     "button_text": "How It Works",
-    "title": "A Simple, 3-Step Process",
-    "description": "Our app makes waste classification effortless. Here's how you can get started on your journey to a greener lifestyle in just a few taps.",
+    "title": "Three Simple Steps to a Cleaner Planet",
+    "description": "Our AI-powered tool makes waste classification easy and educational.",
     "step1": {
       "title": "Upload or Snap a Photo",
-      "description": "Choose an image of a waste item from your gallery or use your camera to capture one on the spot."
+      "description": "Choose an image of a waste item from your gallery or use your camera to take a new one."
     },
     "step2": {
       "title": "AI-Powered Analysis",
-      "description": "Our intelligent AI instantly analyzes the image to identify the waste category with high accuracy."
+      "description": "Our advanced AI analyzes the image to identify the waste category with high accuracy."
     },
     "step3": {
-      "title": "Get Actionable Insights",
-      "description": "Receive the classification result along with practical tips on how to properly recycle or dispose of the item."
+      "title": "Get Clear Guidance",
+      "description": "Receive instant feedback on the waste type and actionable tips for proper recycling and disposal."
     }
   },
   "features": {
     "feature1": {
-      "title": "Contribute to a Greener Planet",
-      "description": "Every item you classify helps build a more sustainable future. By sorting your waste correctly, you're reducing landfill, saving resources, and fighting pollution. Your actions matter, and with EcoVision AI, you can see the difference you're making."
+      "title": "Gamify Your Green Habits",
+      "description": "Earn Eco-Points for every item you classify and climb the leaderboard. Challenge your friends and see who can be the ultimate recycling champion!"
     },
     "feature2": {
-      "title": "Seamless and Intuitive Experience",
-      "description": "Our app is designed to be as easy as possible. With a clean interface and a straightforward process, classifying your waste takes only seconds. Get instant feedback, helpful tips, and track your progress all in one place."
+      "title": "Track Your Impact",
+      "description": "Our dashboard visualizes your recycling history and shows you the positive environmental impact you're making. See your progress and stay motivated!"
     }
   },
   "footer": {
@@ -43,74 +43,45 @@
   "waste_classifier": {
     "upload_image": "Upload Image",
     "use_camera": "Use Camera",
-    "image_alt": "Waste preview",
-    "drag_drop_or_click": "Drag & drop a file or click to select",
-    "image_preview_placeholder": "Your image preview will appear here.",
+    "image_alt": "Waste item preview",
     "drop_file": "Drop the file to upload",
-    "camera_active": "Camera is active",
+    "drag_drop_or_click": "Drag & drop a file here, or click to select a file",
+    "image_preview_placeholder": "Your image will be displayed here.",
+    "camera_active": "Camera is active. Point it at a waste item.",
     "capture": "Capture",
     "choose_file": "Choose File",
     "clear": "Clear",
-    "classify_waste": "Classify Waste",
     "analyzing": "Analyzing...",
+    "classify_waste": "Classify Waste",
     "loading_message": "Our AI is analyzing your image...",
     "loading_submessage": "This should only take a moment. Thanks for your patience!",
     "confidence_score": "Confidence Score",
-    "additional_categories": "Additional Categories"
+    "additional_categories": "Possible Alternatives",
+    "no_image": "No image selected",
+    "no_image_description": "Please upload or capture an image to classify."
   },
   "eco_tips": {
-    "title": "Eco-Friendly Tips for {{category}}",
-    "error_message": "Could not load tips at this time. Please try again later."
-  },
-  "toast": {
-    "camera_error": {
-      "title": "Camera Error",
-      "description": "Could not access the camera. Please check your browser permissions."
-    },
-    "invalid_file": {
-      "title": "Invalid File",
-      "description": "Please upload a valid image file."
-    },
-    "no_image": {
-      "title": "No Image",
-      "description": "Please select an image to classify."
-    },
-    "prediction_failed": {
-      "title": "Prediction Failed",
-      "description": "Could not classify the image. Please try again."
-    }
+    "title": "Recycling Tips for {{category}}",
+    "error_message": "Could not load tips at this time."
   },
   "dashboard": {
-    "title": "Your Eco-Dashboard",
+    "title": "Your Eco Dashboard",
     "back_to_home": "Back to Home",
-    "total_items_scanned": "Total Items Classified",
+    "total_items_scanned": "Total Items Scanned",
     "keep_up_work": "Keep up the great work!",
     "eco_points": "Eco-Points",
-    "earn_points_per_scan": "Earn points for every classification.",
+    "earn_points_per_scan": "Earn more points with every scan.",
     "daily_streak": "Daily Streak",
     "day": "Day",
     "days": "Days",
-    "scan_every_day": "Classify every day to build your streak!",
-    "co2_saved": "CO2 Saved (Est.)",
-    "from_recycling_efforts": "Estimated from your recycling efforts.",
+    "scan_every_day": "Scan every day to build your streak.",
+    "co2_saved": "CO₂ Saved (Est.)",
+    "from_recycling_efforts": "Based on your recycling efforts.",
     "category_breakdown": "Category Breakdown",
-    "no_data_yet": "No data yet!",
-    "start_classifying": "Start classifying items to see your progress.",
-    "eco_badges": "Eco-Badges",
+    "no_data_yet": "No data to display yet.",
+    "start_classifying": "Start classifying items to see your progress!",
+    "eco_badges": "Eco Badges",
     "clear_history": "Clear History"
-  },
-  "categories": {
-    "plastic": "Plastic",
-    "paper": "Paper",
-    "metal": "Metal",
-    "e-waste": "E-waste",
-    "organic": "Organic",
-    "recyclable": "Recyclable",
-    "medical": "Medical",
-    "hazardous": "Hazardous",
-    "food": "Food",
-    "unknown": "Unknown",
-    "cardboard": "Cardboard"
   },
   "badges": {
     "firstscan": {
@@ -160,6 +131,41 @@
     "monthlystreak": {
       "name": "Monthly Streak",
       "description": "Maintained a 30-day streak!"
+    }
+  },
+  "categories": {
+    "plastic": "Plastic",
+    "paper": "Paper",
+    "metal": "Metal",
+    "e-waste": "E-waste",
+    "organic": "Organic",
+    "glass": "Glass",
+    "cardboard": "Cardboard",
+    "batteries": "Batteries",
+    "textiles": "Textiles",
+    "medical waste": "Medical Waste",
+    "hazardous waste": "Hazardous Waste",
+    "food waste": "Food Waste",
+    "unknown": "Unknown",
+    "recyclable": "Recyclable",
+    "non-recyclable": "Non-recyclable"
+  },
+  "toast": {
+    "camera_error": {
+      "title": "Camera Error",
+      "description": "Could not access the camera. Please check permissions and try again."
+    },
+    "invalid_file": {
+      "title": "Invalid File",
+      "description": "Please select a valid image file."
+    },
+    "no_image": {
+      "title": "No Image",
+      "description": "Please select an image to classify."
+    },
+    "prediction_failed": {
+      "title": "Prediction Failed",
+      "description": "An error occurred while classifying the image."
     }
   }
 }
