@@ -23,6 +23,7 @@ import { EcoTips } from '@/components/eco-tips';
 import { Separator } from '@/components/ui/separator';
 import { formatDistanceToNow } from 'date-fns';
 import { enUS, hi } from 'date-fns/locale';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 type ScanHistoryItem = {
   category: string;
@@ -94,43 +95,45 @@ function ScanDetailDialog({ item, children }: { item: ScanHistoryItem, children:
                 <DialogHeader>
                     <DialogTitle>{t('dashboard.scan_details')}</DialogTitle>
                 </DialogHeader>
-                <div className="grid md:grid-cols-2 gap-6 pt-4">
-                    <div className="relative aspect-square rounded-lg overflow-hidden border">
-                         <Image src={item.image} alt={translatedCategory} fill={true} objectFit="contain" />
-                    </div>
-                    <div className="space-y-6">
-                        <Card>
-                            <CardContent className="p-4">
-                               <div className="flex items-center gap-4">
-                                    <div className="flex-shrink-0 p-3 bg-primary/10 rounded-full">
-                                        <Icon className="w-8 h-8 text-primary" />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h2 className="text-2xl font-bold">{translatedCategory}</h2>
-                                        <p className="text-sm text-muted-foreground">{t('waste_classifier.confidence_score')}</p>
-                                        <div className="flex items-center gap-2 mt-1">
-                                            <Progress value={item.confidence * 100} className="w-full h-2" />
-                                            <span className="font-semibold text-foreground text-sm">
-                                                {Math.round(item.confidence * 100)}%
-                                            </span>
+                <ScrollArea className="max-h-[70vh] pr-6">
+                    <div className="grid md:grid-cols-2 gap-6 pt-4">
+                        <div className="relative aspect-square rounded-lg overflow-hidden border">
+                            <Image src={item.image} alt={translatedCategory} fill={true} objectFit="contain" />
+                        </div>
+                        <div className="space-y-6">
+                            <Card>
+                                <CardContent className="p-4">
+                                <div className="flex items-center gap-4">
+                                        <div className="flex-shrink-0 p-3 bg-primary/10 rounded-full">
+                                            <Icon className="w-8 h-8 text-primary" />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h2 className="text-2xl font-bold">{translatedCategory}</h2>
+                                            <p className="text-sm text-muted-foreground">{t('waste_classifier.confidence_score')}</p>
+                                            <div className="flex items-center gap-2 mt-1">
+                                                <Progress value={item.confidence * 100} className="w-full h-2" />
+                                                <span className="font-semibold text-foreground text-sm">
+                                                    {Math.round(item.confidence * 100)}%
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                {translatedAdditionalCategories.length > 0 && (
-                                     <div className="mt-4">
-                                        <h3 className="text-sm font-medium text-muted-foreground">{t('waste_classifier.additional_categories')}</h3>
-                                        <div className="flex flex-wrap gap-2 mt-2">
-                                        {translatedAdditionalCategories.map((cat, i) => (
-                                            <Badge key={i} variant="secondary">{cat}</Badge>
-                                        ))}
+                                    {translatedAdditionalCategories.length > 0 && (
+                                        <div className="mt-4">
+                                            <h3 className="text-sm font-medium text-muted-foreground">{t('waste_classifier.additional_categories')}</h3>
+                                            <div className="flex flex-wrap gap-2 mt-2">
+                                            {translatedAdditionalCategories.map((cat, i) => (
+                                                <Badge key={i} variant="secondary">{cat}</Badge>
+                                            ))}
+                                            </div>
                                         </div>
-                                    </div>
-                                )}
-                            </CardContent>
-                        </Card>
-                         <EcoTips category={item.category} />
+                                    )}
+                                </CardContent>
+                            </Card>
+                            <EcoTips category={item.category} />
+                        </div>
                     </div>
-                </div>
+                </ScrollArea>
             </DialogContent>
         </Dialog>
     )
