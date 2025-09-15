@@ -396,10 +396,6 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </div>
-
-        <div className="mt-8 text-center">
-            <Button variant="destructive" onClick={clearHistory}>{t('dashboard.clear_history')}</Button>
-        </div>
       </main>
     </div>
   );

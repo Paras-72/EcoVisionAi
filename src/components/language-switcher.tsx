@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Languages } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const languages = [
   { code: 'en', name: 'English' },
@@ -16,8 +17,8 @@ const languages = [
   { code: 'mr', name: 'मराठी' },
 ];
 
-export default function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+export default function LanguageSwitcher({className}: {className?: string}) {
+  const { i18n, t } = useTranslation();
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -26,9 +27,9 @@ export default function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost">
+        <Button variant="outline" className={cn("w-full justify-start", className)}>
           <Languages className="w-4 h-4 mr-2" />
-          {languages.find((l) => l.code === i18n.language)?.name || 'Language'}
+          {t('settings.language.title')}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>

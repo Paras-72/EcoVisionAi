@@ -4,11 +4,12 @@
 import { HowItWorks } from '@/components/how-it-works';
 import { WasteClassifier } from '@/components/waste-classifier';
 import { Button } from '@/components/ui/button';
-import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard, Settings } from 'lucide-react';
+import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard } from 'lucide-react';
 import Image from 'next/image';
 import LanguageSwitcher from '@/components/language-switcher';
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SettingsDialog } from '@/components/settings';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -25,7 +26,6 @@ export default function Home() {
             </h1>
           </div>
           <nav className="hidden md:flex items-center gap-1">
-            <LanguageSwitcher />
             <Button variant="ghost" asChild>
               <a href="/dashboard">
                 <LayoutDashboard className="w-4 h-4 mr-2" /> {t('nav.dashboard')}
@@ -41,11 +41,7 @@ export default function Home() {
                 <Shield className="w-4 h-4 mr-2" /> {t('nav.support')}
               </a>
             </Button>
-            <Button variant="ghost" asChild>
-              <a href="#">
-                <Settings className="w-4 h-4 mr-2" /> {t('nav.settings')}
-              </a>
-            </Button>
+            <SettingsDialog />
           </nav>
         </header>
 
