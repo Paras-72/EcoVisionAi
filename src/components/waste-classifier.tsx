@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'reac
 import { EcoTips } from './eco-tips';
 import { differenceInCalendarDays } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
 
 type Mode = 'upload' | 'camera';
 
@@ -24,6 +25,7 @@ export function WasteClassifier() {
   const [prediction, setPrediction] = useState<ClassifyWasteOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [mode, setMode] = useState<Mode>('upload');
+  const [isDragging, setIsDragging] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -71,18 +73,53 @@ export function WasteClassifier() {
       setMode('upload');
     }
   };
-
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
+  
+  const processFile = (file: File) => {
+    if (file && file.type.startsWith('image/')) {
       const reader = new FileReader();
       reader.onloadend = () => {
         resetState();
         setImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
+    } else {
+       toast({ title: t('toast.invalid_file.title'), description: t('toast.invalid_file.description'), variant: 'destructive' });
     }
   };
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      processFile(file);
+    }
+  };
+  
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (mode === 'upload') {
+        setIsDragging(true);
+    }
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+  };
+  
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+    if(mode === 'camera') return;
+
+    const file = event.dataTransfer.files?.[0];
+    if (file) {
+      processFile(file);
+    }
+  };
+
 
   const handleClassify = async () => {
     if (!imagePreview) {
@@ -206,7 +243,15 @@ export function WasteClassifier() {
           </Button>
         </div>
         
-        <div className="aspect-video w-full flex items-center justify-center bg-muted/20 rounded-lg overflow-hidden relative border-dashed border-2 border-muted">
+        <div
+            className={cn(
+                "aspect-video w-full flex items-center justify-center bg-muted/20 rounded-lg overflow-hidden relative border-dashed border-2 transition-colors",
+                isDragging ? "border-primary" : "border-muted"
+            )}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+        >
           {imagePreview && (
             <img src={imagePreview} alt={t('waste_classifier.image_alt')} className="w-full h-full object-contain" />
           )}
@@ -214,10 +259,12 @@ export function WasteClassifier() {
             <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
           )}
           {!imagePreview && mode === 'upload' && (
-            <div className="text-center text-muted-foreground p-8">
+            <div className="text-center text-muted-foreground p-8 pointer-events-none">
               <ImageIcon className="w-12 h-12 mx-auto text-muted-foreground/50" />
-              <p className="mt-4 font-semibold">{t('waste_classifier.image_preview_placeholder')}</p>
-              <p className="text-sm text-muted-foreground/80 mt-1">Click below to select a file</p>
+               <p className="mt-4 font-semibold">
+                {isDragging ? t('waste_classifier.drop_file') : t('waste_classifier.drag_drop_or_click')}
+              </p>
+              <p className="text-sm text-muted-foreground/80 mt-1">{t('waste_classifier.image_preview_placeholder')}</p>
             </div>
           )}
            {!imagePreview && mode === 'camera' && (
@@ -274,3 +321,5 @@ export function WasteClassifier() {
     </Card>
   );
 }
+
+    
