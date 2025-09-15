@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -34,8 +35,8 @@ const prompt = ai.definePrompt({
   input: { schema: GenerateRecyclingTipsInputSchema },
   output: { schema: GenerateRecyclingTipsOutputSchema },
   prompt: `You are an expert in waste management and recycling.
-Given the waste category of '{{{category}}}', provide a list of 3 to 4 detailed and actionable tips and tricks for managing and recycling this type of waste.
-Focus on practical advice that a person can easily follow.
+Given the waste category of '{{{category}}}', provide a list of 3 to 4 simple, easy-to-understand tips for managing and recycling this type of waste.
+Use clear and simple language. Avoid jargon. Focus on practical advice that a person can easily follow.
 `,
 });
 
