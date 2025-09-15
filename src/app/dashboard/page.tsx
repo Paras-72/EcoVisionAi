@@ -244,7 +244,7 @@ export default function DashboardPage() {
                       <div className={`p-2 rounded-full ${isEarned ? 'bg-primary/20 text-primary' : 'bg-muted-foreground/20 text-muted-foreground opacity-50'}`}>
                           <BadgeIcon className="w-6 h-6" />
                       </div>
-                      <div>
+                      <div className={!isEarned ? 'opacity-80' : ''}>
                         <h4 className="font-semibold">{t(`badges.${badge.name.replace(/\s+/g, '').toLowerCase()}.name`)}</h4>
                         <p className={`text-xs ${isEarned ? 'text-muted-foreground' : 'text-foreground/80'}`}>{getBadgeDescription(badge.name)}</p>
                       </div>
