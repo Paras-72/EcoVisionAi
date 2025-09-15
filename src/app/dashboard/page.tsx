@@ -47,12 +47,18 @@ const getImpact = (category: string) => {
 
 
 const BADGES = [
-  { name: 'First Scan', threshold: 1, type: 'scans' },
-  { name: 'Recycle Rookie', threshold: 10, type: 'scans' },
-  { name: 'Eco-Warrior', threshold: 50, type: 'scans' },
-  { name: 'Point Collector', threshold: 100, type: 'points' },
-  { name: 'Points Pro', threshold: 500, type: 'points' },
-  { name: 'Points Master', threshold: 1000, type: 'points' },
+    { name: 'First Scan', threshold: 1, type: 'scans' },
+    { name: 'Recycle Rookie', threshold: 10, type: 'scans' },
+    { name: 'Eco-Warrior', threshold: 50, type: 'scans' },
+    { name: 'Scan Superstar', threshold: 100, type: 'scans' },
+    { name: 'Classification King', threshold: 250, type: 'scans' },
+    { name: 'Point Collector', threshold: 100, type: 'points' },
+    { name: 'Points Pro', threshold: 500, type: 'points' },
+    { name: 'Points Master', threshold: 1000, type: 'points' },
+    { name: 'Eco-Legend', threshold: 2500, type: 'points' },
+    { name: 'Point Tycoon', threshold: 5000, type: 'points' },
+    { name: 'Weekly Streak', threshold: 7, type: 'streak' },
+    { name: 'Monthly Streak', threshold: 30, type: 'streak' },
 ];
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ff4d4d'];
@@ -86,6 +92,8 @@ export default function DashboardPage() {
             return `Classified ${badge.threshold} items!`;
         } else if (badge.type === 'points') {
             return `Earned ${badge.threshold} Eco-Points!`;
+        } else if (badge.type === 'streak') {
+            return `Maintained a ${badge.threshold}-day streak!`;
         }
     }
     return translation;
@@ -128,6 +136,9 @@ export default function DashboardPage() {
       }
       if (badge.type === 'points') {
         return userData.ecoPoints;
+      }
+      if (badge.type === 'streak') {
+          return userData.streak.count;
       }
       return 0;
   }
