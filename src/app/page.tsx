@@ -4,7 +4,7 @@
 import { HowItWorks } from '@/components/how-it-works';
 import { WasteClassifier } from '@/components/waste-classifier';
 import { Button } from '@/components/ui/button';
-import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard } from 'lucide-react';
+import { Leaf, Info, Shield, Mail, Twitter, Facebook, Instagram, LayoutDashboard, Settings } from 'lucide-react';
 import Image from 'next/image';
 import LanguageSwitcher from '@/components/language-switcher';
 import { Suspense } from 'react';
@@ -43,7 +43,7 @@ export default function Home() {
             </Button>
             <Button variant="ghost" asChild>
               <a href="#">
-                <Mail className="w-4 h-4 mr-2" /> {t('nav.contact')}
+                <Settings className="w-4 h-4 mr-2" /> {t('nav.settings')}
               </a>
             </Button>
           </nav>
