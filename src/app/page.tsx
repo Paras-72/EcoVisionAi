@@ -17,7 +17,7 @@ export default function Home() {
     <Suspense fallback={<div>Loading...</div>}>
       <div className="relative flex flex-col min-h-screen items-center p-4 sm:p-6 md:p-8 bg-background">
         <div className="absolute top-0 left-0 w-full h-full bg-[url('/grid.svg')] bg-repeat opacity-[0.03] dark:opacity-5"></div>
-        <header className="z-10 w-full max-w-7xl flex justify-between items-center py-4 px-2">
+        <header className="z-10 w-full max-w-7xl flex justify-between items-center py-4 px-2 border-b">
           <div className="flex items-center gap-3">
             <Leaf className="w-8 h-8 text-primary" />
             <h1 className="text-2xl font-bold font-poppins text-foreground tracking-tighter">
