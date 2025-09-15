@@ -76,11 +76,11 @@ export default function DashboardPage() {
   }, []);
   
   const getBadgeDescription = (badgeName: string) => {
+    const badge = BADGES.find(b => b.name === badgeName);
+    if (!badge) return '';
     const badgeKey = `badges.${badgeName.replace(/\s+/g, '').toLowerCase()}.description`;
     const translation = t(badgeKey);
-    // If the key is returned, it means no translation was found.
-    // In a real app you might want to have a default value.
-    return translation === badgeKey ? `Classified ${BADGES.find(b => b.name === badgeName)?.threshold} items!` : translation;
+    return translation === badgeKey ? `Classified ${badge.threshold} items!` : translation;
   }
 
   const clearHistory = () => {
@@ -115,8 +115,12 @@ export default function DashboardPage() {
   );
   
   const getBadgeProgress = (badge: (typeof BADGES)[0]) => {
-      if (badge.type === 'scans') return totalScans;
-      if (badge.type === 'points') return userData.ecoPoints;
+      if (badge.type === 'scans') {
+        return totalScans;
+      }
+      if (badge.type === 'points') {
+        return userData.ecoPoints;
+      }
       return 0;
   }
 
