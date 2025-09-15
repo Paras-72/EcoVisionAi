@@ -7,41 +7,46 @@
     "contact": "Contact"
   },
   "hero": {
-    "title": "AI-Powered Waste Classification",
-    "subtitle": "Snap a picture of waste, and let our AI tell you how to dispose of it responsibly. Promoting a cleaner planet, one snap at a time."
-  },
-  "features": {
-    "feature1": {
-      "title": "Recycle Smarter, Not Harder",
-      "description": "Our AI analyzes images of waste items to give you instant, accurate classification. No more guessing which bin to use."
-    },
-    "feature2": {
-      "title": "Learn as You Go",
-      "description": "Get detailed recycling tips and local guidelines for each item you scan. Become a recycling expert and make a bigger impact."
-    }
+    "title": "Turn Your Waste Into Wisdom",
+    "subtitle": "Snap a photo, and let our AI classify your waste. Get smart recycling tips and track your environmental impact. It's that simple."
   },
   "how_it_works": {
     "button_text": "How It Works",
-    "title": "How EcoVision AI Works",
-    "description": "A simple three-step process to better recycling.",
+    "title": "A Simple, 3-Step Process",
+    "description": "Our app makes waste classification effortless. Here's how you can get started on your journey to a greener lifestyle in just a few taps.",
     "step1": {
-      "title": "1. Upload or Snap a Photo",
-      "description": "Use your phone's camera or upload an existing image of the waste item."
+      "title": "Upload or Snap a Photo",
+      "description": "Choose an image of a waste item from your gallery or use your camera to capture one on the spot."
     },
     "step2": {
-      "title": "2. AI Analysis",
-      "description": "Our smart AI analyzes the image to identify the type of waste."
+      "title": "AI-Powered Analysis",
+      "description": "Our intelligent AI instantly analyzes the image to identify the waste category with high accuracy."
     },
     "step3": {
-      "title": "3. Get Guidance",
-      "description": "Receive the waste category and actionable tips on how to recycle it properly."
+      "title": "Get Actionable Insights",
+      "description": "Receive the classification result along with practical tips on how to properly recycle or dispose of the item."
     }
+  },
+  "features": {
+    "feature1": {
+      "title": "Contribute to a Greener Planet",
+      "description": "Every item you classify helps build a more sustainable future. By sorting your waste correctly, you're reducing landfill, saving resources, and fighting pollution. Your actions matter, and with EcoVision AI, you can see the difference you're making."
+    },
+    "feature2": {
+      "title": "Seamless and Intuitive Experience",
+      "description": "Our app is designed to be as easy as possible. With a clean interface and a straightforward process, classifying your waste takes only seconds. Get instant feedback, helpful tips, and track your progress all in one place."
+    }
+  },
+  "footer": {
+    "created_by": "Created by"
   },
   "waste_classifier": {
     "upload_image": "Upload Image",
     "use_camera": "Use Camera",
-    "image_alt": "Waste item for classification",
-    "image_preview_placeholder": "Image preview will appear here",
+    "image_alt": "Waste preview",
+    "drag_drop_or_click": "Drag & drop a file or click to select",
+    "image_preview_placeholder": "Your image preview will appear here.",
+    "drop_file": "Drop the file to upload",
     "camera_active": "Camera is active",
     "capture": "Capture",
     "choose_file": "Choose File",
@@ -49,33 +54,26 @@
     "classify_waste": "Classify Waste",
     "analyzing": "Analyzing...",
     "loading_message": "Our AI is analyzing your image...",
-    "loading_submessage": "This might take a moment. Good things come to those who wait!",
+    "loading_submessage": "This should only take a moment. Thanks for your patience!",
     "confidence_score": "Confidence Score",
-    "additional_categories": "Additional possible categories",
-    "image_preview_text": "Click below to select a file"
-  },
-  "categories": {
-    "plastic": "Plastic",
-    "paper": "Paper",
-    "metal": "Metal",
-    "glass": "Glass",
-    "organic": "Organic",
-    "e-waste": "E-waste",
-    "recyclable": "Recyclable",
-    "non-recyclable": "Non-recyclable"
+    "additional_categories": "Additional Categories"
   },
   "eco_tips": {
-    "title": "Tips for {{category}}",
-    "error_message": "Could not load tips at this time."
+    "title": "Eco-Friendly Tips for {{category}}",
+    "error_message": "Could not load tips at this time. Please try again later."
   },
   "toast": {
     "camera_error": {
       "title": "Camera Error",
       "description": "Could not access the camera. Please check your browser permissions."
     },
+    "invalid_file": {
+      "title": "Invalid File",
+      "description": "Please upload a valid image file."
+    },
     "no_image": {
       "title": "No Image",
-      "description": "Please upload or capture an image first."
+      "description": "Please select an image to classify."
     },
     "prediction_failed": {
       "title": "Prediction Failed",
@@ -83,36 +81,57 @@
     }
   },
   "dashboard": {
-    "title": "Your Eco Dashboard",
+    "title": "Your Eco-Dashboard",
     "back_to_home": "Back to Home",
-    "total_items_scanned": "Total Items Scanned",
+    "total_items_scanned": "Total Items Classified",
     "keep_up_work": "Keep up the great work!",
-    "eco_points": "Eco Points",
-    "earn_points_per_scan": "Earn 10 points for every scan.",
+    "eco_points": "Eco-Points",
+    "earn_points_per_scan": "Earn points for every classification.",
     "daily_streak": "Daily Streak",
     "day": "Day",
     "days": "Days",
-    "scan_every_day": "Scan every day to build your streak.",
+    "scan_every_day": "Classify every day to build your streak!",
     "co2_saved": "CO2 Saved (Est.)",
-    "from_recycling_efforts": "From your recycling efforts.",
+    "from_recycling_efforts": "Estimated from your recycling efforts.",
     "category_breakdown": "Category Breakdown",
-    "no_data_yet": "No data to display yet.",
-    "start_classifying": "Start classifying items to see your progress!",
-    "eco_badges": "Eco Badges",
+    "no_data_yet": "No data yet!",
+    "start_classifying": "Start classifying items to see your progress.",
+    "eco_badges": "Eco-Badges",
     "clear_history": "Clear History"
+  },
+  "categories": {
+    "plastic": "Plastic",
+    "paper": "Paper",
+    "metal": "Metal",
+    "e-waste": "E-waste",
+    "organic": "Organic",
+    "recyclable": "Recyclable",
+    "medical": "Medical",
+    "hazardous": "Hazardous",
+    "food": "Food",
+    "unknown": "Unknown",
+    "cardboard": "Cardboard"
   },
   "badges": {
     "firstscan": {
       "name": "First Scan",
-      "description": "You've started your journey!"
+      "description": "Classified 1 item!"
     },
     "recyclerookie": {
       "name": "Recycle Rookie",
-      "description": "10 items classified!"
+      "description": "Classified 10 items!"
     },
-    "eco-warrior": {
+    "ecowarrior": {
       "name": "Eco-Warrior",
-      "description": "50 items classified!"
+      "description": "Classified 50 items!"
+    },
+    "scansuperstar": {
+      "name": "Scan-Superstar",
+      "description": "Classified 100 items!"
+    },
+    "classificationking": {
+      "name": "Classification King",
+      "description": "Classified 250 items!"
     },
     "pointcollector": {
       "name": "Point Collector",
@@ -120,14 +139,27 @@
     },
     "pointspro": {
       "name": "Points Pro",
-      "description": "Reached 500 Eco-Points! Keep it up!"
+      "description": "Earned 500 Eco-Points!"
     },
     "pointsmaster": {
       "name": "Points Master",
-      "description": "1000 Eco-Points! You are a true champion!"
+      "description": "Earned 1000 Eco-Points!"
+    },
+    "ecolegend": {
+      "name": "Eco-Legend",
+      "description": "Earned 2500 Eco-Points!"
+    },
+    "pointtycoon": {
+      "name": "Point Tycoon",
+      "description": "Earned 5000 Eco-Points!"
+    },
+    "weeklystreak": {
+      "name": "Weekly Streak",
+      "description": "Maintained a 7-day streak!"
+    },
+    "monthlystreak": {
+      "name": "Monthly Streak",
+      "description": "Maintained a 30-day streak!"
     }
-  },
-  "footer": {
-    "created_by": "Created by"
   }
 }
