@@ -22,7 +22,7 @@ import { getWasteIcon } from '@/components/icons';
 import { EcoTips } from '@/components/eco-tips';
 import { Separator } from '@/components/ui/separator';
 import { formatDistanceToNow } from 'date-fns';
-import { enUS, hi, mr } from 'date-fns/locale';
+import { enUS, hi } from 'date-fns/locale';
 
 type ScanHistoryItem = {
   category: string;
@@ -157,7 +157,8 @@ export default function DashboardPage() {
   const getLocale = () => {
     const lang = i18n.language;
     if (lang === 'hi') return hi;
-    if (lang === 'mr') return mr;
+    // Marathi locale 'mr' is not supported by date-fns, so we fall back to English
+    if (lang === 'mr') return enUS;
     return enUS;
   }
   
